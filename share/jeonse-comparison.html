@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>인천 부평 서구 전세 물건 비교 (15건 통합본)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --subtle: #f1f4f8;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
+      --text: #161e2b;
+      --text-2: #4b5563;
+      --text-3: #6b7280;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mode Visibility */
+    body.mode-desktop .mobile-shell { display: none; }
+    body.mode-desktop .desktop-shell { display: block; }
+    body.mode-mobile .desktop-shell { display: none; }
+    body.mode-mobile .mobile-shell { display: block; }
+
+    /* Shared Mode Switcher Pill */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Shared Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-jeonse { background: var(--blue-bg); color: var(--blue); }
+    .b-sale { background: var(--rose-bg); color: var(--rose); }
+    .b-etc { background: var(--amber-bg); color: var(--amber); }
+    .b-apt { background: var(--subtle); color: var(--text-2); }
+    .b-off { background: var(--teal-bg); color: var(--teal); }
+    .b-new { background: var(--green-bg); color: var(--green); }
+
+    /* ================= DESKTOP STYLES ================= */
+    .desktop-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .d-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .d-header h1 {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .d-header p {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .d-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--subtle); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-label { font-size: 12px; font-weight: 600; color: var(--text-3); margin-bottom: 4px; }
+    .summary-value { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .summary-sub { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+
+    .notice-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+    }
+
+    .d-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .filter-label { font-size: 12.5px; font-weight: 600; color: var(--text-3); margin-right: 3px; }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover { background: var(--subtle); }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .select-sort {
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 26px 0 12px;
+    }
+    .section-header h2 { font-size: 18px; font-weight: 700; }
+    .section-header span { font-size: 13px; color: var(--text-3); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 13.5px; }
+    thead th {
+      background: var(--subtle);
+      color: var(--text-2);
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfc; }
+
+    .td-title { font-weight: 700; font-size: 14px; }
+    .td-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .td-price { font-weight: 700; color: var(--blue); white-space: nowrap; }
+    .td-price.sale { color: var(--rose); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.status-pick { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue-border), var(--shadow); }
+    .card.status-hold { opacity: 0.7; }
+
+    .card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .card-title { font-size: 17px; font-weight: 700; }
+    .card-address { font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+
+    .price-box {
+      background: var(--subtle);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .price-val { font-size: 16px; font-weight: 700; color: var(--blue); text-align: right; }
+    .price-val.sale { color: var(--rose); }
+
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; font-size: 13px; }
+    .spec-k { font-size: 11.5px; color: var(--text-3); font-weight: 600; display: block; }
+    .spec-v { font-weight: 500; }
+
+    .checkpoint {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .checkpoint strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 12px; }
+
+    .user-area { border-top: 1px dashed var(--border); padding-top: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-btns { display: flex; gap: 4px; }
+    .status-btn {
+      padding: 4px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .status-btn.active-pick { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .status-btn.active-done { background: var(--green); color: #fff; border-color: var(--green); }
+    .status-btn.active-hold { background: var(--text-3); color: #fff; border-color: var(--text-3); }
+
+    .memo-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 50px;
+    }
+    .memo-input:focus { outline: none; border-color: var(--blue); }
+
+    .card-links { display: flex; gap: 8px; margin-top: auto; }
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .link-btn.naver-land { border-color: #16a34a; color: var(--green); background: var(--green-bg); }
+
+    .checklist-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .checklist-card h2 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .check-block { background: var(--subtle); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 13px; }
+    .check-block h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .check-block ul { padding-left: 16px; color: var(--text-2); }
+    .check-block li { margin-bottom: 4px; }
+
+    /* ================= MOBILE STYLES ================= */
+    .mobile-app {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(76px + var(--safe-bottom));
+    }
+
+    .m-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .m-topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .m-topbar h1 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .chip-strip .chip { flex: 0 0 auto; }
+
+    .m-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px 4px;
+    }
+
+    .mini-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .mini-chip.active { background: var(--blue-bg); border-color: #93c5fd; color: var(--blue); }
+
+    .m-view { display: none; padding: 10px 14px 20px; }
+    .m-view.active { display: block; }
+
+    .m-tip {
+      background: var(--blue-bg);
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .m-card-list { display: flex; flex-direction: column; gap: 12px; }
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .m-card.is-pick { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue-border); }
+    .m-card.is-hold { opacity: 0.65; }
+
+    .m-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .m-title { font-size: 16.5px; font-weight: 700; }
+    .m-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    .pick-btn {
+      min-width: 48px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-3);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 9px;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .pick-btn.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .key-box { background: var(--subtle); border-radius: 10px; padding: 11px 12px; margin: 9px 0; }
+    .key-price { font-size: 17.5px; font-weight: 800; color: var(--blue); }
+    .key-price.sale { color: var(--rose); }
+    .key-price-sub { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+    .key-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .ks-label { display: block; font-size: 11px; color: var(--text-3); font-weight: 600; }
+    .ks-val { font-weight: 700; }
+
+    .station-line { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .m-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .m-btn.naver { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+
+    .detail-toggle {
+      width: 100%;
+      margin-top: 9px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fafbfc;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .detail-body { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 13px; }
+    .detail-body.open { display: block; }
+
+    .info-dl { display: grid; grid-template-columns: 62px 1fr; gap: 5px 8px; margin-bottom: 10px; font-size: 12.5px; }
+    .info-dl dt { color: var(--text-3); font-weight: 600; }
+
+    .status-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .st-btn {
+      min-height: 35px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .st-btn.active-pick { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .st-btn.active-done { background: var(--green); border-color: var(--green); color: #fff; }
+    .st-btn.active-hold { background: var(--text-3); border-color: var(--text-3); color: #fff; }
+
+    .compact-table { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .ct-head, .ct-row { display: grid; grid-template-columns: 1.35fr 1.05fr 0.95fr; gap: 8px; padding: 11px 12px; align-items: start; }
+    .ct-head { background: var(--subtle); font-size: 12px; font-weight: 700; color: var(--text-2); border-bottom: 1px solid var(--border); }
+    .ct-row { border-bottom: 1px solid var(--border); font-size: 12.5px; cursor: pointer; }
+    .ct-row:last-child { border-bottom: none; }
+    .ct-name { font-weight: 700; font-size: 13px; }
+    .ct-meta { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .ct-price { font-weight: 700; color: var(--blue); font-size: 12.5px; }
+    .ct-price.sale { color: var(--rose); }
+
+    .m-check-group { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 12px; }
+    .m-check-group h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .m-check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--subtle); font-size: 13.5px; cursor: pointer; }
+    .m-check-item:last-child { border-bottom: none; }
+    .m-check-item input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; }
+    .m-check-item.checked span { text-decoration: line-through; color: var(--text-3); }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--blue); background: var(--blue-bg); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-3);
+      font-size: 14px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .mode-switch, .d-controls, .d-actions, .status-btns, .card-links, .bottom-nav { display: none !important; }
+      .card, .table-wrap, .summary-card, .checklist-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="mode-desktop">
+  <!-- ================= DESKTOP VIEW ================= -->
+  <div class="desktop-shell">
+    <div class="desktop-container">
+      <header class="d-header">
+        <div>
+          <h1>인천 부평 및 서구 전세 물건 비교 정리</h1>
+          <p>대화방 공유 물건 15건 통합본 (부개동, 청천동, 산곡동, 가좌동) | 작성일 2026년 12월 7일</p>
+        </div>
+        <div class="d-actions">
+          <div class="mode-switch" role="group" aria-label="화면 모드 전환">
+            <button type="button" class="mode-btn active" data-set-mode="desktop">🖥️ 데스크톱</button>
+            <button type="button" class="mode-btn" data-set-mode="mobile">📱 모바일</button>
+          </div>
+          <button class="btn" id="btnResetMemo" type="button">메모 초기화</button>
+          <button class="btn btn-primary" onclick="window.print()" type="button">인쇄 / PDF 저장</button>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">검토 대상 물건</div>
+          <div class="summary-value">총 15건</div>
+          <div class="summary-sub">전세 13건, 매매 1건, 미기재 1건</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">전세 시세 범위</div>
+          <div class="summary-value">0.7억 ~ 2.8억</div>
+          <div class="summary-sub">가좌 신명2차 최저, 부개주공5단지 최고</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">주거 유형 분포</div>
+          <div class="summary-value">아파트 13 / 오피스텔 2</div>
+          <div class="summary-sub">기본 정렬: 아파트 → 오피스텔 (큰 평수 우선)</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">방 3개 이상 가능 물건</div>
+          <div class="summary-value">8건</div>
+          <div class="summary-sub">신명2차, 월드메르디앙, 현대2차, 부개주공 1, 5, 7, 대동</div>
+        </div>
+      </section>
+
+      <div class="notice-box">
+        <strong>안내:</strong> 금액은 2026년 최근 실거래가와 시세 자료 기준입니다. 상단 <strong>데스크톱 / 모바일</strong> 버튼으로 화면을 자유롭게 바꿀 수 있으며, 작성한 메모와 찜 상태는 두 화면에 그대로 연동됩니다.
+      </div>
+
+      <section class="d-controls">
+        <div class="filter-group" id="dAreaFilters">
+          <span class="filter-label">지역</span>
+          <button class="chip active" data-area="all" type="button">전체 (15)</button>
+          <button class="chip" data-area="부개동" type="button">부개동 (6)</button>
+          <button class="chip" data-area="청천동" type="button">청천동 (6)</button>
+          <button class="chip" data-area="가좌동" type="button">가좌동 (2)</button>
+          <button class="chip" data-area="산곡동" type="button">산곡동 (1)</button>
+        </div>
+        <div class="filter-group" id="dTypeFilters">
+          <span class="filter-label">유형</span>
+          <button class="chip active" data-type="all" type="button">전체</button>
+          <button class="chip" data-type="아파트" type="button">아파트</button>
+          <button class="chip" data-type="오피스텔" type="button">오피스텔</button>
+          <button class="chip" data-type="room3" type="button">방 3개 가능</button>
+          <button class="chip" data-type="pick" type="button">찜만 보기</button>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="dSortSelect">정렬</label>
+          <select class="select-sort" id="dSortSelect">
+            <option value="typeAreaDesc">아파트, 오피스텔 + 큰평수 위로</option>
+            <option value="typeAreaAsc">아파트, 오피스텔 + 작은평수 위로</option>
+            <option value="areaDesc">평수 넓은순</option>
+            <option value="areaAsc">평수 작은순</option>
+            <option value="priceAsc">전세금 낮은순</option>
+            <option value="priceDesc">전세금 높은순</option>
+            <option value="yearDesc">최신 준공순</option>
+            <option value="order">공유 순서대로</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2>1. 한눈에 비교표</h2>
+        <span id="dTableCount">15건 표시 중</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>단지 및 동</th>
+              <th>위치 및 인근 역</th>
+              <th>평형 (전용 / 실평수)</th>
+              <th>방 및 욕실</th>
+              <th>전세금 시세 (참고)</th>
+              <th>준공 및 규모</th>
+              <th>주차 및 난방</th>
+              <th>바로가기</th>
+            </tr>
+          </thead>
+          <tbody id="dTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-header">
+        <h2>2. 물건별 상세 정보 및 임장 메모</h2>
+        <span>중개사 문의 후 실제 층수, 보증금, 수리 상태를 메모해 두세요</span>
+      </div>
+
+      <section class="cards-grid" id="dCardsGrid"></section>
+
+      <section class="checklist-card">
+        <h2>3. 전세 물건 현장 확인 공통 체크리스트</h2>
+        <div class="checklist-grid">
+          <div class="check-block">
+            <h3>권리 및 보증보험 확인</h3>
+            <ul>
+              <li>등기부등본 근저당, 압류, 신탁 등기 여부 확인</li>
+              <li>HUG 또는 HF 전세보증보험 가입 가능 여부 사전 조회</li>
+              <li>오피스텔(가좌인투파크, 월드메르디앙부평) 공시가격 126% 룰 적용 여부 확인</li>
+            </ul>
+          </div>
+          <div class="check-block">
+            <h3>실거주 컨디션 확인</h3>
+            <ul>
+              <li>1986~1998년 구축 배관 누수, 샷시 교체, 보일러 연식 점검</li>
+              <li>삼익 15층(탑층) 천장 누수, 결로, 냉난방 단열 확인</li>
+              <li>신명2차, 부개 대동(477-1) 승강기 유무와 실제 층수 확인</li>
+            </ul>
+          </div>
+          <div class="check-block">
+            <h3>주차 및 출퇴근 동선</h3>
+            <ul>
+              <li>청천동 삼익(0.5대 미만), 부개 대동(0.5대), 부개주공1(0.6대) 야간 주차 확인</li>
+              <li>산곡동 현대2차와 월드메르디앙부평 7호선 산곡역 연계 버스 배차 확인</li>
+              <li>오피스텔 공용 관리비 항목(주차비, 인터넷 등) 별도 문의</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE VIEW ================= -->
+  <div class="mobile-shell">
+    <div class="mobile-app">
+      <header class="m-topbar">
+        <div class="m-topbar-row">
+          <h1>전세 비교 (<span id="mCountText">15</span>건)</h1>
+          <div class="mode-switch" role="group" aria-label="화면 모드 전환">
+            <button type="button" class="mode-btn" data-set-mode="desktop">🖥️ PC</button>
+            <button type="button" class="mode-btn active" data-set-mode="mobile">📱 모바일</button>
+          </div>
+        </div>
+        <div class="chip-strip" id="mAreaChips">
+          <button class="chip active" data-area="all" type="button">전체 15</button>
+          <button class="chip" data-area="부개동" type="button">부개동 6</button>
+          <button class="chip" data-area="청천동" type="button">청천동 6</button>
+          <button class="chip" data-area="가좌동" type="button">가좌동 2</button>
+          <button class="chip" data-area="산곡동" type="button">산곡동 1</button>
+        </div>
+      </header>
+
+      <div class="m-subbar" id="mSubbar">
+        <div style="display:flex;gap:5px;">
+          <button class="mini-chip" id="mBtnRoom3" type="button">방 3개</button>
+          <button class="mini-chip" id="mBtnPick" type="button">찜만 보기</button>
+        </div>
+        <select class="select-sort" id="mSortSelect" style="font-size:12px;padding:6px 8px;">
+          <option value="typeAreaDesc">아파트, 오피스텔 + 큰평수 위로</option>
+          <option value="typeAreaAsc">아파트, 오피스텔 + 작은평수 위로</option>
+          <option value="areaDesc">평수 넓은순</option>
+          <option value="areaAsc">평수 작은순</option>
+          <option value="priceAsc">전세금 낮은순</option>
+          <option value="priceDesc">전세금 높은순</option>
+          <option value="yearDesc">최신 준공순</option>
+          <option value="order">공유순</option>
+        </select>
+      </div>
+
+      <main class="m-view active" id="mViewCards">
+        <div class="m-tip">
+          기본 정렬은 <strong>아파트 → 오피스텔(큰 평수 우선)</strong>입니다. 우측 상단 버튼으로 언제든 PC 전체 표 화면으로 전환할 수 있습니다.
+        </div>
+        <div class="m-card-list" id="mCardList"></div>
+      </main>
+
+      <section class="m-view" id="mViewTable">
+        <div class="m-tip">
+          항목을 누르면 해당 물건의 상세 카드로 바로 이동합니다.
+        </div>
+        <div class="compact-table">
+          <div class="ct-head">
+            <div>단지 및 위치</div>
+            <div>평형 및 방</div>
+            <div>전세 시세</div>
+          </div>
+          <div id="mTableList"></div>
+        </div>
+      </section>
+
+      <section class="m-view" id="mViewCheck">
+        <div class="m-check-group">
+          <h2>권리 및 보증보험 확인</h2>
+          <label class="m-check-item"><input type="checkbox" data-chk="c1" /><span>등기부등본 근저당, 압류, 신탁 등기 여부 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c2" /><span>HUG 또는 HF 전세보증보험 가입 가능 여부 사전 조회</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c3" /><span>오피스텔(가좌인투파크, 월드메르디앙) 공시가격 126% 룰 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c4" /><span>임대인 국세 및 지방세 완납 증명 확인</span></label>
+        </div>
+        <div class="m-check-group">
+          <h2>현장 임장 및 집 상태</h2>
+          <label class="m-check-item"><input type="checkbox" data-chk="c5" /><span>1986~1998년 구축 배관 누수, 샷시 교체, 보일러 연식 점검</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c6" /><span>삼익 15층(탑층) 천장 누수 흔적, 결로, 냉난방 단열 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c7" /><span>신명2차, 부개 대동(477-1) 승강기 유무 및 실제 층수 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c8" /><span>복도식 단지(성일, 삼익, 부개주공1) 현관 방음과 단열 확인</span></label>
+        </div>
+        <div class="m-check-group">
+          <h2>주차 및 생활 동선</h2>
+          <label class="m-check-item"><input type="checkbox" data-chk="c9" /><span>삼익(0.5대 미만), 대동(0.5대), 부개주공1(0.6대) 야간 주차 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c10" /><span>월드메르디앙, 산곡 현대2차 7호선 산곡역 연계 버스 확인</span></label>
+          <label class="m-check-item"><input type="checkbox" data-chk="c11" /><span>오피스텔 월 관리비 항목(주차비, 인터넷 포함 여부) 문의</span></label>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
+        <button class="nav-btn active" data-tab="Cards" type="button"><span>🏠</span><span>카드 목록</span></button>
+        <button class="nav-btn" data-tab="Table" type="button"><span>📊</span><span>한눈에 표</span></button>
+        <button class="nav-btn" data-tab="Check" type="button"><span>☑️</span><span>임장 체크</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const PROPERTIES = [
+      {
+        id: 'p1', order: 1, dealType: '매매', chatLabel: '[매매] 성일 303동',
+        complexName: '부개동 성일아파트', dong: '303동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 수변로52번길 6 (부개동 494)',
+        station: '1호선 부개역 도보 약 4분',
+        pyeong: '20평형', areaDetail: '전용 50.88㎡ (실 약 15.4평)', maxExclusive: 50.88,
+        rooms: '방 2개, 욕실 1개', hasRoom3: false, structure: '복도식',
+        priceDisplay: '매매 2.16억 ~ 2.4억', jeonseRef: '참고 전세 1.8억 ~ 1.9억', sortPrice: 18500,
+        year: 1990, yearDisplay: '1990년 11월', households: '415세대 (3개동)',
+        parking: '세대당 1.0대 (지상주차)', heating: '개별난방 (도시가스)',
+        checkpoint: '대화방에 매매 물건으로 올라온 단지입니다. 부개역 초역세권이며 전세가와 매매가 차이가 3,000만~5,000만 원 수준이므로 전세 검토 시 깡통전세 위험과 선순위 채권을 꼼꼼히 봐야 합니다.',
+        naverQuery: '부개동 성일아파트'
+      },
+      {
+        id: 'p2', order: 2, dealType: '전세', chatLabel: '[전세] 가좌인투파크 1동',
+        complexName: '가좌인투파크', dong: '1동 (단일동)', housingType: '오피스텔',
+        areaGu: '서구', areaDong: '가좌동',
+        address: '인천광역시 서구 염곡로134번길 8 (가좌동 148-2)',
+        station: '인천 2호선 서부여성회관역 약 820m',
+        pyeong: '28평형 (오피스텔)', areaDetail: '전용 35~36㎡ (실 약 10.6~10.9평)', maxExclusive: 36,
+        rooms: '방 2개, 욕실 1개 (투룸)', hasRoom3: false, structure: '오피스텔 (최고 13층)',
+        priceDisplay: '전세 약 1.5억 선', jeonseRef: '관리비 월 10~15만 원 선', sortPrice: 15000,
+        year: 2024, yearDisplay: '2024년 6월 (신축)', households: '232실 (1개동)',
+        parking: '세대당 약 1.1대 (자주식 및 기계식)', heating: '개별난방 (시스템에어컨)',
+        checkpoint: '목록 중 가장 최근에 지어진 신축입니다. 오피스텔 특성상 공급 28평 대비 전용면적은 약 10.6~11평 수준이므로 실평수 체감과 전세보증보험 가입 가능 여부를 먼저 확인해야 합니다.',
+        naverQuery: '가좌인투파크'
+      },
+      {
+        id: 'p3', order: 3, dealType: '미기재', chatLabel: '신명2차',
+        complexName: '가좌동 신명2차 아파트', dong: '동 미기재', housingType: '아파트',
+        areaGu: '서구', areaDong: '가좌동',
+        address: '인천광역시 서구 가정로125번길 4 (가좌동 139-2)',
+        station: '인천 2호선 서부여성회관역 도보 약 10분',
+        pyeong: '16, 19, 22, 23평형', areaDetail: '전용 41~59.85㎡ (실 약 12.5~18.1평)', maxExclusive: 59.85,
+        rooms: '16평 방 2 / 19~23평 방 3, 욕실 1', hasRoom3: true, structure: '저층 계단식 (최고 6층)',
+        priceDisplay: '전세 0.7억 ~ 1.1억', jeonseRef: '22~23평 기준 0.9억 ~ 1.1억 선', sortPrice: 9750,
+        year: 1990, yearDisplay: '1990년 12월', households: '228세대 (5개동)',
+        parking: '야간 주차 비교적 여유', heating: '개별난방',
+        checkpoint: '목록 중 전세 부담이 가장 낮고 19평 이상은 방 3개 구조입니다. 최고 6층 저층 구축이므로 엘리베이터 유무와 실제 매물 평형을 확인해야 합니다.',
+        naverQuery: '가좌동 신명2차'
+      },
+      {
+        id: 'p4', order: 4, dealType: '전세', chatLabel: '[전세] 삼익 1동',
+        complexName: '청천동 삼익아파트', dong: '1동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평대로167번길 43 (청천동 300)',
+        station: '7호선 및 인천 1호선 부평구청역 도보 5~7분',
+        pyeong: '18, 21, 24평형', areaDetail: '전용 43, 52, 61㎡ (실 약 13~18.5평)', maxExclusive: 61,
+        rooms: '18평 방 1 / 21~24평 방 2, 욕실 1', hasRoom3: false, structure: '복도식 (최고 15층)',
+        priceDisplay: '전세 1.4억 ~ 2.0억', jeonseRef: '18평 1.4~1.5억 / 21~24평 1.7~2.0억', sortPrice: 14500,
+        year: 1986, yearDisplay: '1986년 준공', households: '375세대 (2개동)',
+        parking: '세대당 0.5대 미만 (지상주차, 협소)', heating: '지역난방',
+        checkpoint: '부평구청역 더블역세권 입지가 강점입니다. 반면 1986년 준공 노후 단지이고 주차가 매우 협소합니다. 세대수가 가장 많은 18평은 방 1개 구조이므로 매물 평형과 방 개수를 꼭 확인하세요.',
+        naverQuery: '청천동 삼익아파트'
+      },
+      {
+        id: 'p5', order: 5, dealType: '전세', chatLabel: '[전세] 삼익 2동',
+        complexName: '청천동 삼익아파트', dong: '2동 (09:37)', housingType: '아파트',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평대로167번길 43 (청천동 300)',
+        station: '7호선 및 인천 1호선 부평구청역 도보 5~7분',
+        pyeong: '18, 21, 24평형', areaDetail: '전용 43, 52, 61㎡ (실 약 13~18.5평)', maxExclusive: 61,
+        rooms: '18평 방 1 / 21~24평 방 2, 욕실 1', hasRoom3: false, structure: '복도식 (최고 15층)',
+        priceDisplay: '전세 1.4억 ~ 2.0억', jeonseRef: '18평 1.4~1.5억 / 21~24평 1.7~2.0억', sortPrice: 14500,
+        year: 1986, yearDisplay: '1986년 준공', households: '375세대 (2개동)',
+        parking: '세대당 0.5대 미만 (지상주차, 협소)', heating: '지역난방',
+        checkpoint: '1동과 같은 청천동 삼익아파트 단지입니다. 1동 및 다른 2동 매물들과 평형, 층수, 채광, 내부 수리 상태를 비교해 보세요.',
+        naverQuery: '청천동 삼익아파트'
+      },
+      {
+        id: 'p6', order: 6, dealType: '전세', chatLabel: '[전세] 월드메르디앙부평 101동',
+        complexName: '월드메르디앙부평', dong: '101동', housingType: '오피스텔',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평북로 89 (청천동 385)',
+        station: '7호선 산곡역 약 1.5km (도보 15분 이상)',
+        pyeong: '22, 34, 35, 37평형', areaDetail: '전용 39~66㎡ (실 약 11.8~20평)', maxExclusive: 66,
+        rooms: '22평 1~2룸 / 34~37평 방 3, 욕실 2', hasRoom3: true, structure: '주거용 오피스텔 (최고 19층)',
+        priceDisplay: '전세 2.0억 ~ 2.3억', jeonseRef: '타입 및 옵션별 상이', sortPrice: 21500,
+        year: 2023, yearDisplay: '2023년 6월 (신축)', households: '170세대 (2개동)',
+        parking: '세대당 약 1대 수준', heating: '개별난방 (도시가스)',
+        checkpoint: '2023년 신축이며 주력 평형(34~37평)은 방 3개에 욕실 2개로 구조가 쾌적합니다. 산곡역까지 도보 거리가 멀어 버스 환승이 필요하며, 오피스텔 보증보험 가입 요건을 사전 확인해야 합니다.',
+        naverQuery: '월드메르디앙부평'
+      },
+      {
+        id: 'p7', order: 7, dealType: '전세', chatLabel: '[전세] 현대2차(311-126) 213동',
+        complexName: '산곡동 현대2차(311-126)', dong: '213동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '산곡동',
+        address: '인천광역시 부평구 안남로 91 (산곡동 311-126)',
+        station: '7호선 산곡역 도보 약 15분 (1호선 백운역 인근)',
+        pyeong: '31평형', areaDetail: '전용 약 84㎡ (실 약 25.4평)', maxExclusive: 84,
+        rooms: '방 3개, 욕실 1개', hasRoom3: true, structure: '계단식 및 복도식 혼합',
+        priceDisplay: '전세 2.3억 ~ 2.6억', jeonseRef: '31평형(전용 84㎡) 시세 기준', sortPrice: 24500,
+        year: 1989, yearDisplay: '1989년 4월', households: '1,496세대 대단지 (13개동)',
+        parking: '세대당 약 0.93대 (지상주차 위주)', heating: '지역난방 (열병합)',
+        checkpoint: '목록 중 전용면적(84㎡)이 가장 넓은 대단지 아파트입니다. 넓은 거실과 방 3개가 장점이나 30평대임에도 욕실이 1개이며 1989년 준공이므로 내부 수리 상태 확인이 중요합니다.',
+        naverQuery: '산곡동 현대2차 311-126'
+      },
+      {
+        id: 'p8', order: 8, dealType: '전세', chatLabel: '[전세] 부개주공1단지 111동',
+        complexName: '부개주공1단지', dong: '111동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 길주남로 143 (부개동 496-2)',
+        station: '7호선 삼산체육관역 도보 약 5분',
+        pyeong: '24평형', areaDetail: '전용 59㎡ (실 약 17.8평)', maxExclusive: 59,
+        rooms: '방 3개, 욕실 1개', hasRoom3: true, structure: '복도식',
+        priceDisplay: '전세 2.4억 ~ 2.6억', jeonseRef: '24평형(전용 59㎡) 시세 기준', sortPrice: 25000,
+        year: 1996, yearDisplay: '1996년 11월', households: '1,044세대 대단지 (11개동)',
+        parking: '세대당 약 0.6대 (651대, 다소 협소)', heating: '지역난방 (열병합)',
+        checkpoint: '7호선 삼산체육관역 도보 5분 역세권 대단지입니다. 부개주공5단지와 비교해 역 접근성은 뛰어나지만 복도식 구조이고 주차 대수(세대당 0.6대)가 부족한 점을 감안해야 합니다.',
+        naverQuery: '부개주공1단지'
+      },
+      {
+        id: 'p9', order: 9, dealType: '전세', chatLabel: '[전세] 부개주공5단지 507동',
+        complexName: '부개주공5단지', dong: '507동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 부개로 11 (부개동 500-1)',
+        station: '7호선 삼산체육관역 및 굴포천역 도보 11~14분',
+        pyeong: '24평형', areaDetail: '전용 59㎡ (실 약 17.8평)', maxExclusive: 59,
+        rooms: '방 3개, 욕실 1개', hasRoom3: true, structure: '계단식',
+        priceDisplay: '전세 2.5억 ~ 2.8억', jeonseRef: '24평형(전용 59㎡) 시세 기준', sortPrice: 26500,
+        year: 1998, yearDisplay: '1998년 6월', households: '960~1,317세대 대단지',
+        parking: '세대당 약 1.0대 (양호)', heating: '지역난방 (열병합)',
+        checkpoint: '부개주공1단지와 같은 전용 59㎡ 방 3개 구조이지만 계단식이고 주차 여건(세대당 1.0대)이 훨씬 낫습니다. 대신 전세가가 소폭 높고 지하철역까지 도보 시간이 더 걸립니다.',
+        naverQuery: '부개주공5단지'
+      },
+      {
+        id: 'p10', order: 10, dealType: '전세', chatLabel: '[전세] 부개주공7단지 704동',
+        complexName: '부개주공7단지', dong: '704동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 동수천로 118 (부개동 502-8)',
+        station: '1호선 부개역 도보 약 12~15분',
+        pyeong: '19, 20, 23~24평형', areaDetail: '전용 49㎡(14.8평), 59㎡(17.8평 주력)', maxExclusive: 59,
+        rooms: '19~20평 방 2 / 23~24평 방 3, 욕실 1', hasRoom3: true, structure: '복도식 및 계단식 혼합',
+        priceDisplay: '전세 2.2억 ~ 2.5억', jeonseRef: '23~24평형(전용 59㎡) 주력 기준', sortPrice: 23500,
+        year: 1998, yearDisplay: '1998년 6월', households: '957세대 대단지 (13개동)',
+        parking: '세대당 약 1.0대 (965대, 양호)', heating: '지역난방 (열병합)',
+        checkpoint: '부개주공 1, 5단지와 비교해 전세가가 소폭 낮은 편이면서 세대당 주차 1.0대로 양호합니다. 704동 실제 매물이 19~20평(방 2)인지 23~24평(방 3)인지 먼저 확인하세요.',
+        naverQuery: '부개주공7단지'
+      },
+      {
+        id: 'p11', order: 11, dealType: '전세', chatLabel: '[전세] 대동(477-1) 5동',
+        complexName: '부개동 대동아파트(477-1)', dong: '5동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 길주로 640 (부개동 477-1)',
+        station: '7호선 굴포천역 도보 약 2~4분 (초역세권)',
+        pyeong: '15 ~ 22평형 (주력 18평)', areaDetail: '주력 18평 전용 46㎡ (실 약 13.9평)', maxExclusive: 46,
+        rooms: '방 2~3개, 욕실 1개 (18평 방 3 다수)', hasRoom3: true, structure: '6층 저층 (승강기 없음)',
+        priceDisplay: '전세 1.0억 ~ 1.3억', jeonseRef: '17~18평형 시세 기준', sortPrice: 11500,
+        year: 1988, yearDisplay: '1988년 10월', households: '708세대 (8개동)',
+        parking: '세대당 약 0.5대 (협소, 이중주차)', heating: '개별난방 (도시가스)',
+        checkpoint: '7호선 굴포천역 초역세권에 롯데마트 등 생활 편의시설이 가깝고 전세가가 1억 초중반대로 저렴합니다. 단 1988년 준공 6층 저층으로 엘리베이터가 없고 주차가 협소하므로 층수와 내부 수리 상태 확인이 필수입니다.',
+        naverQuery: '부개동 대동아파트 477-1'
+      },
+      {
+        id: 'p12', order: 12, dealType: '전세', chatLabel: '[전세] 대동(477-1) 8동',
+        complexName: '부개동 대동아파트(477-1)', dong: '8동', housingType: '아파트',
+        areaGu: '부평구', areaDong: '부개동',
+        address: '인천광역시 부평구 길주로 640 (부개동 477-1)',
+        station: '7호선 굴포천역 도보 약 2~4분 (초역세권)',
+        pyeong: '15 ~ 22평형 (주력 18평)', areaDetail: '주력 18평 전용 46㎡ (실 약 13.9평)', maxExclusive: 46,
+        rooms: '방 2~3개, 욕실 1개 (18평 방 3 다수)', hasRoom3: true, structure: '6층 저층 (승강기 없음)',
+        priceDisplay: '전세 1.0억 ~ 1.3억', jeonseRef: '17~18평형 시세 기준', sortPrice: 11500,
+        year: 1988, yearDisplay: '1988년 10월', households: '708세대 (8개동)',
+        parking: '세대당 약 0.5대 (협소, 이중주차)', heating: '개별난방 (도시가스)',
+        checkpoint: '5동과 같은 부개동 대동아파트(477-1) 단지입니다. 승강기가 없는 저층 구축이므로 5동과 8동 매물의 층수(1~3층 저층 여부), 평형, 채광, 내부 리모델링 상태를 직접 비교해 보세요.',
+        naverQuery: '부개동 대동아파트 477-1'
+      },
+      {
+        id: 'p13', order: 13, dealType: '전세', chatLabel: '[전세] 삼익 15층 (1억 5천)',
+        complexName: '청천동 삼익아파트', dong: '15층 (탑층)', housingType: '아파트',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평대로167번길 43 (청천동 300)',
+        station: '7호선 및 인천 1호선 부평구청역 도보 5~7분',
+        pyeong: '18평형 추정 (확인 필요)', areaDetail: '18평 기준 전용 43㎡ (실 약 13평)', maxExclusive: 43,
+        rooms: '18평 기준 방 1, 욕실 1 (21평 이상 방 2)', hasRoom3: false, structure: '복도식 (15층 탑층)',
+        priceDisplay: '전세 1억 5,000만 원', jeonseRef: '확인 매물가 (15층 탑층)', sortPrice: 15000,
+        year: 1986, yearDisplay: '1986년 준공', households: '375세대 (2개동)',
+        parking: '세대당 0.5대 미만 (지상주차, 협소)', heating: '지역난방',
+        checkpoint: '최고 15층 단지 기준 탑층 매물입니다. 1억 5,000만 원 가격대로 보아 18평형(방 1개)일 가능성이 높으므로 실제 평형과 방 개수를 먼저 확인하고, 구축 탑층 특성상 결로, 천장 누수, 냉난방 단열 상태를 현장에서 꼭 살펴보세요.',
+        naverQuery: '청천동 삼익아파트'
+      },
+      {
+        id: 'p14', order: 14, dealType: '전세', chatLabel: '[전세] 삼익 2동 (10:11 추가)',
+        complexName: '청천동 삼익아파트', dong: '2동 (10:11 추가)', housingType: '아파트',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평대로167번길 43 (청천동 300)',
+        station: '7호선 및 인천 1호선 부평구청역 도보 5~7분',
+        pyeong: '18, 21, 24평형', areaDetail: '전용 43, 52, 61㎡ (실 약 13~18.5평)', maxExclusive: 61,
+        rooms: '18평 방 1 / 21~24평 방 2, 욕실 1', hasRoom3: false, structure: '복도식 (최고 15층)',
+        priceDisplay: '전세 1.4억 ~ 2.0억', jeonseRef: '18평 1.4~1.5억 / 21~24평 1.7~2.0억', sortPrice: 14500,
+        year: 1986, yearDisplay: '1986년 준공', households: '375세대 (2개동)',
+        parking: '세대당 0.5대 미만 (지상주차, 협소)', heating: '지역난방',
+        checkpoint: '오전 10시 11분에 추가 공유된 2동 전세 매물입니다. 앞서 공유된 2동 매물(09:37)과 층수, 평형, 보증금, 내부 수리 상태를 구분해 메모해 두세요.',
+        naverQuery: '청천동 삼익아파트'
+      },
+      {
+        id: 'p15', order: 15, dealType: '전세', chatLabel: '[전세] 삼익 2동 (10:13 추가)',
+        complexName: '청천동 삼익아파트', dong: '2동 (10:13 추가)', housingType: '아파트',
+        areaGu: '부평구', areaDong: '청천동',
+        address: '인천광역시 부평구 부평대로167번길 43 (청천동 300)',
+        station: '7호선 및 인천 1호선 부평구청역 도보 5~7분',
+        pyeong: '18, 21, 24평형', areaDetail: '전용 43, 52, 61㎡ (실 약 13~18.5평)', maxExclusive: 61,
+        rooms: '18평 방 1 / 21~24평 방 2, 욕실 1', hasRoom3: false, structure: '복도식 (최고 15층)',
+        priceDisplay: '전세 1.4억 ~ 2.0억', jeonseRef: '18평 1.4~1.5억 / 21~24평 1.7~2.0억', sortPrice: 14500,
+        year: 1986, yearDisplay: '1986년 준공', households: '375세대 (2개동)',
+        parking: '세대당 0.5대 미만 (지상주차, 협소)', heating: '지역난방',
+        checkpoint: '오전 10시 13분에 추가 공유된 2동 전세 매물입니다. 기존 2동 매물(09:37, 10:11)과 층수, 평형, 보증금, 수리 상태를 구분해 비교 메모해 두세요.',
+        naverQuery: '청천동 삼익아파트'
+      }
+    ];
+
+    const STORAGE_KEY = 'jeonse_check_incheon_v1';
+    const CHECK_KEY = 'jeonse_mobile_checklist_v1';
+    const MODE_KEY = 'jeonse_view_mode_v1';
+
+    let userState = loadJson(STORAGE_KEY, {});
+    let checkState = loadJson(CHECK_KEY, {});
+    let openDetails = {};
+
+    let currentArea = 'all';
+    let currentType = 'all'; // all | 아파트 | 오피스텔 | room3 | pick
+    let currentSort = 'typeAreaDesc';
+    let currentMobileTab = 'Cards';
+
+    function loadJson(k, fb) {
+      try { return JSON.parse(localStorage.getItem(k)) || fb; } catch { return fb; }
+    }
+    function saveJson(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    }
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function dealBadge(t) {
+      if (t === '전세') return '<span class="badge b-jeonse">전세</span>';
+      if (t === '매매') return '<span class="badge b-sale">매매</span>';
+      return '<span class="badge b-etc">미기재</span>';
+    }
+    function landUrl(q) { return 'https://new.land.naver.com/search?sk=' + encodeURIComponent(q); }
+    function mapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+
+    // Mode management
+    function setMode(mode, persist = true) {
+      document.body.classList.remove('mode-desktop', 'mode-mobile');
+      document.body.classList.add(mode === 'mobile' ? 'mode-mobile' : 'mode-desktop');
+      document.querySelectorAll('[data-set-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setMode === mode);
+      });
+      if (persist) {
+        try { localStorage.setItem(MODE_KEY, mode); } catch {}
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function initMode() {
+      let saved = null;
+      try { saved = localStorage.getItem(MODE_KEY); } catch {}
+      if (saved === 'mobile' || saved === 'desktop') {
+        setMode(saved, false);
+      } else {
+        setMode(window.innerWidth <= 768 ? 'mobile' : 'desktop', false);
+      }
+    }
+
+    function getFiltered() {
+      let list = PROPERTIES.filter(item => {
+        if (currentArea !== 'all' && item.areaDong !== currentArea) return false;
+        if (currentType === '아파트' && item.housingType !== '아파트') return false;
+        if (currentType === '오피스텔' && item.housingType !== '오피스텔') return false;
+        if (currentType === 'room3' && !item.hasRoom3) return false;
+        if (currentType === 'pick' && userState[item.id]?.status !== 'pick') return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        const typeRank = x => x.housingType === '아파트' ? 0 : 1;
+        if (currentSort === 'typeAreaDesc') {
+          if (typeRank(a) !== typeRank(b)) return typeRank(a) - typeRank(b);
+          if (b.maxExclusive !== a.maxExclusive) return b.maxExclusive - a.maxExclusive;
+          return a.sortPrice - b.sortPrice;
+        }
+        if (currentSort === 'typeAreaAsc') {
+          if (typeRank(a) !== typeRank(b)) return typeRank(a) - typeRank(b);
+          if (a.maxExclusive !== b.maxExclusive) return a.maxExclusive - b.maxExclusive;
+          return a.sortPrice - b.sortPrice;
+        }
+        if (currentSort === 'areaDesc') return b.maxExclusive - a.maxExclusive;
+        if (currentSort === 'areaAsc') return a.maxExclusive - b.maxExclusive;
+        if (currentSort === 'priceAsc') return a.sortPrice - b.sortPrice;
+        if (currentSort === 'priceDesc') return b.sortPrice - a.sortPrice;
+        if (currentSort === 'yearDesc') return b.year - a.year;
+        return a.order - b.order;
+      });
+      return list;
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('#dAreaFilters .chip, #mAreaChips .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.area === currentArea);
+      });
+      document.querySelectorAll('#dTypeFilters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.type === currentType);
+      });
+      document.getElementById('mBtnRoom3').classList.toggle('active', currentType === 'room3');
+      document.getElementById('mBtnPick').classList.toggle('active', currentType === 'pick');
+      document.getElementById('dSortSelect').value = currentSort;
+      document.getElementById('mSortSelect').value = currentSort;
+    }
+
+    function render() {
+      syncFilterUI();
+      const list = getFiltered();
+
+      document.getElementById('dTableCount').textContent = `${list.length}건 표시 중`;
+      document.getElementById('mCountText').textContent = list.length;
+
+      // Desktop Table
+      const dTbody = document.getElementById('dTableBody');
+      if (!list.length) {
+        dTbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-3);">조건에 맞는 물건이 없습니다.</td></tr>';
+      } else {
+        dTbody.innerHTML = list.map(item => `
+          <tr>
+            <td>
+              ${dealBadge(item.dealType)}
+              <div style="margin-top:4px;"><span class="badge ${item.housingType === '오피스텔' ? 'b-off' : 'b-apt'}">${item.housingType}</span></div>
+            </td>
+            <td>
+              <div class="td-title">${item.complexName} ${item.dong}</div>
+              <div class="td-sub">공유명: ${item.chatLabel}</div>
+            </td>
+            <td>
+              <div>${item.areaGu} ${item.areaDong}</div>
+              <div class="td-sub">${item.station}</div>
+            </td>
+            <td>
+              <div><strong>${item.pyeong}</strong></div>
+              <div class="td-sub">${item.areaDetail}</div>
+            </td>
+            <td>
+              <div>${item.rooms}</div>
+              <div class="td-sub">${item.structure}</div>
+            </td>
+            <td>
+              <div class="td-price ${item.dealType === '매매' ? 'sale' : ''}">${item.priceDisplay}</div>
+              <div class="td-sub">${item.jeonseRef}</div>
+            </td>
+            <td>
+              <div>${item.yearDisplay}</div>
+              <div class="td-sub">${item.households}</div>
+            </td>
+            <td>
+              <div>${item.parking}</div>
+              <div class="td-sub">${item.heating}</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <a class="btn" style="padding:5px 9px;font-size:12px;" href="${landUrl(item.naverQuery)}" target="_blank" rel="noopener">매물</a>
+              <a class="btn" style="padding:5px 9px;font-size:12px;" href="${mapUrl(item.address)}" target="_blank" rel="noopener">지도</a>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Desktop Cards
+      const dGrid = document.getElementById('dCardsGrid');
+      dGrid.innerHTML = !list.length
+        ? '<div class="empty-msg">조건에 맞는 물건이 없습니다.</div>'
+        : list.map(item => {
+            const st = userState[item.id] || { status: '', memo: '' };
+            const sClass = st.status === 'pick' ? 'status-pick' : (st.status === 'hold' ? 'status-hold' : '');
+            return `
+              <article class="card ${sClass}" data-id="${item.id}">
+                <div>
+                  <div class="card-badges">
+                    ${dealBadge(item.dealType)}
+                    <span class="badge ${item.housingType === '오피스텔' ? 'b-off' : 'b-apt'}">${item.housingType}</span>
+                    ${item.year >= 2023 ? '<span class="badge b-new">신축</span>' : ''}
+                  </div>
+                  <h3 class="card-title">${item.complexName} ${item.dong}</h3>
+                  <p class="card-address">${item.address}</p>
+                </div>
+                <div class="price-box">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--text-2);">${item.dealType === '매매' ? '최근 매매 시세' : '최근 전세 시세'}</div>
+                    <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">${item.jeonseRef}</div>
+                  </div>
+                  <div class="price-val ${item.dealType === '매매' ? 'sale' : ''}">${item.priceDisplay}</div>
+                </div>
+                <div class="spec-grid">
+                  <div><span class="spec-k">평형 및 면적</span><span class="spec-v">${item.pyeong} (${item.areaDetail})</span></div>
+                  <div><span class="spec-k">방 및 욕실</span><span class="spec-v">${item.rooms}</span></div>
+                  <div><span class="spec-k">가까운 역</span><span class="spec-v">${item.station}</span></div>
+                  <div><span class="spec-k">준공 및 규모</span><span class="spec-v">${item.yearDisplay} / ${item.households}</span></div>
+                  <div><span class="spec-k">주차 여건</span><span class="spec-v">${item.parking}</span></div>
+                  <div><span class="spec-k">난방 및 구조</span><span class="spec-v">${item.heating} / ${item.structure}</span></div>
+                </div>
+                <div class="checkpoint"><strong>확인 포인트</strong>${item.checkpoint}</div>
+                <div class="user-area">
+                  <div class="status-row">
+                    <span style="font-size:12px;font-weight:600;color:var(--text-3);">내 검토 상태</span>
+                    <div class="status-btns">
+                      <button type="button" class="status-btn ${st.status === 'pick' ? 'active-pick' : ''}" data-action="status" data-val="pick">후보 찜</button>
+                      <button type="button" class="status-btn ${st.status === 'done' ? 'active-done' : ''}" data-action="status" data-val="done">임장 완료</button>
+                      <button type="button" class="status-btn ${st.status === 'hold' ? 'active-hold' : ''}" data-action="status" data-val="hold">보류</button>
+                    </div>
+                  </div>
+                  <textarea class="memo-input" data-action="memo" placeholder="실제 호가, 층수, 남향 여부, 수리 상태, 보증보험 가능 여부 메모">${escapeHtml(st.memo)}</textarea>
+                </div>
+                <div class="card-links">
+                  <a class="link-btn naver-land" href="${landUrl(item.naverQuery)}" target="_blank" rel="noopener">네이버 부동산 매물 보기</a>
+                  <a class="link-btn" href="${mapUrl(item.address)}" target="_blank" rel="noopener">네이버 지도 위치</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+      // Mobile Cards & Compact Table
+      const mCards = document.getElementById('mCardList');
+      const mTable = document.getElementById('mTableList');
+      if (!list.length) {
+        const empty = '<div class="empty-msg">조건에 맞는 물건이 없습니다. 필터를 해제해 보세요.</div>';
+        mCards.innerHTML = empty;
+        mTable.innerHTML = empty;
+      } else {
+        mCards.innerHTML = list.map(item => {
+          const st = userState[item.id] || { status: '', memo: '' };
+          const isPick = st.status === 'pick';
+          const isHold = st.status === 'hold';
+          const isOpen = !!openDetails[item.id];
+          return `
+            <article class="m-card ${isPick ? 'is-pick' : ''} ${isHold ? 'is-hold' : ''}" id="mcard-${item.id}" data-id="${item.id}">
+              <div class="m-card-head">
+                <div>
+                  <div class="card-badges">
+                    ${dealBadge(item.dealType)}
+                    <span class="badge ${item.housingType === '오피스텔' ? 'b-off' : 'b-apt'}">${item.housingType}</span>
+                    ${item.year >= 2023 ? '<span class="badge b-new">신축</span>' : ''}
+                  </div>
+                  <h2 class="m-title">${item.complexName} ${item.dong}</h2>
+                  <div class="m-sub">${item.areaGu} ${item.areaDong} | ${item.yearDisplay}</div>
+                </div>
+                <button type="button" class="pick-btn ${isPick ? 'on' : ''}" data-action="quickPick">${isPick ? '★ 찜' : '☆ 찜'}</button>
+              </div>
+              <div class="key-box">
+                <div class="key-price ${item.dealType === '매매' ? 'sale' : ''}">${item.priceDisplay}</div>
+                <div class="key-price-sub">${item.jeonseRef}</div>
+                <div class="key-specs">
+                  <div>
+                    <span class="ks-label">평형 및 실평수</span>
+                    <span class="ks-val">${item.pyeong}</span>
+                    <div style="font-size:11px;color:var(--text-3);">${item.areaDetail}</div>
+                  </div>
+                  <div>
+                    <span class="ks-label">방 및 구조</span>
+                    <span class="ks-val">${item.rooms}</span>
+                    <div style="font-size:11px;color:var(--text-3);">${item.structure}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="station-line">🚇 ${item.station}</div>
+              <div class="m-btn-row">
+                <a class="m-btn naver" href="${landUrl(item.naverQuery)}" target="_blank" rel="noopener">네이버 부동산</a>
+                <a class="m-btn" href="${mapUrl(item.address)}" target="_blank" rel="noopener">지도 위치</a>
+              </div>
+              <button type="button" class="detail-toggle" data-action="toggleDetail">
+                ${isOpen ? '상세 정보 및 메모 접기 ▲' : '상세 정보 및 임장 메모 열기 ▼'}
+              </button>
+              <div class="detail-body ${isOpen ? 'open' : ''}">
+                <dl class="info-dl">
+                  <dt>주소</dt><dd>${item.address}</dd>
+                  <dt>규모</dt><dd>${item.households}</dd>
+                  <dt>주차</dt><dd>${item.parking}</dd>
+                  <dt>난방</dt><dd>${item.heating}</dd>
+                </dl>
+                <div class="checkpoint" style="margin-bottom:10px;"><strong>확인 포인트</strong>${item.checkpoint}</div>
+                <div class="status-strip">
+                  <button type="button" class="st-btn ${st.status === 'pick' ? 'active-pick' : ''}" data-action="status" data-val="pick">후보 찜</button>
+                  <button type="button" class="st-btn ${st.status === 'done' ? 'active-done' : ''}" data-action="status" data-val="done">임장 완료</button>
+                  <button type="button" class="st-btn ${st.status === 'hold' ? 'active-hold' : ''}" data-action="status" data-val="hold">보류</button>
+                </div>
+                <textarea class="memo-input" data-action="memo" placeholder="실제 호가, 층수, 채광, 수리 상태, 보증보험 여부 메모">${escapeHtml(st.memo)}</textarea>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        mTable.innerHTML = list.map(item => `
+          <div class="ct-row" data-jump="${item.id}">
+            <div>
+              <div class="ct-name">${item.complexName} ${item.dong}</div>
+              <div class="ct-meta">${item.housingType} | ${item.areaDong}</div>
+            </div>
+            <div>
+              <div style="font-weight:700;">${item.pyeong}</div>
+              <div class="ct-meta">${item.rooms}</div>
+            </div>
+            <div>
+              <div class="ct-price ${item.dealType === '매매' ? 'sale' : ''}">${item.priceDisplay.replace('전세 ', '')}</div>
+              <div class="ct-meta">${item.yearDisplay}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Mode switch listeners
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.setMode, true));
+    });
+
+    // Area filters (both desktop & mobile)
+    document.querySelectorAll('#dAreaFilters, #mAreaChips').forEach(group => {
+      group.addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        currentArea = btn.dataset.area;
+        render();
+      });
+    });
+
+    // Desktop type filters
+    document.getElementById('dTypeFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      currentType = btn.dataset.type;
+      render();
+    });
+
+    // Mobile quick toggles
+    document.getElementById('mBtnRoom3').addEventListener('click', () => {
+      currentType = currentType === 'room3' ? 'all' : 'room3';
+      render();
+    });
+    document.getElementById('mBtnPick').addEventListener('click', () => {
+      currentType = currentType === 'pick' ? 'all' : 'pick';
+      render();
+    });
+
+    // Sort selects
+    document.getElementById('dSortSelect').addEventListener('change', e => { currentSort = e.target.value; render(); });
+    document.getElementById('mSortSelect').addEventListener('change', e => { currentSort = e.target.value; render(); });
+
+    // Shared card click & memo handlers
+    function handleCardAction(container) {
+      container.addEventListener('click', e => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const card = el.closest('[data-id]');
+        const id = card.dataset.id;
+        const act = el.dataset.action;
+
+        if (act === 'toggleDetail') {
+          openDetails[id] = !openDetails[id];
+          render();
+        } else if (act === 'quickPick') {
+          if (!userState[id]) userState[id] = { status: '', memo: '' };
+          userState[id].status = userState[id].status === 'pick' ? '' : 'pick';
+          saveJson(STORAGE_KEY, userState);
+          render();
+        } else if (act === 'status') {
+          const val = el.dataset.val;
+          if (!userState[id]) userState[id] = { status: '', memo: '' };
+          userState[id].status = userState[id].status === val ? '' : val;
+          saveJson(STORAGE_KEY, userState);
+          render();
+        }
+      });
+
+      container.addEventListener('input', e => {
+        if (e.target.dataset.action !== 'memo') return;
+        const id = e.target.closest('[data-id]').dataset.id;
+        if (!userState[id]) userState[id] = { status: '', memo: '' };
+        userState[id].memo = e.target.value;
+        saveJson(STORAGE_KEY, userState);
+        // Sync other view's textarea without losing focus
+        document.querySelectorAll(`[data-id="${id}"] [data-action="memo"]`).forEach(ta => {
+          if (ta !== e.target) ta.value = e.target.value;
+        });
+      });
+    }
+
+    handleCardAction(document.getElementById('dCardsGrid'));
+    handleCardAction(document.getElementById('mCardList'));
+
+    // Mobile compact table jump
+    document.getElementById('mTableList').addEventListener('click', e => {
+      const row = e.target.closest('.ct-row');
+      if (!row) return;
+      const id = row.dataset.jump;
+      openDetails[id] = true;
+      switchMobileTab('Cards');
+      render();
+      setTimeout(() => {
+        const el = document.getElementById('mcard-' + id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+
+    // Mobile bottom tabs
+    function switchMobileTab(tab) {
+      currentMobileTab = tab;
+      document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('mViewCards').classList.toggle('active', tab === 'Cards');
+      document.getElementById('mViewTable').classList.toggle('active', tab === 'Table');
+      document.getElementById('mViewCheck').classList.toggle('active', tab === 'Check');
+      document.getElementById('mSubbar').style.display = tab === 'Check' ? 'none' : 'flex';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelector('.bottom-nav').addEventListener('click', e => {
+      const btn = e.target.closest('.nav-btn');
+      if (btn) switchMobileTab(btn.dataset.tab);
+    });
+
+    // Checklist persistence
+    document.querySelectorAll('[data-chk]').forEach(cb => {
+      const k = cb.dataset.chk;
+      if (checkState[k]) {
+        cb.checked = true;
+        cb.closest('.m-check-item').classList.add('checked');
+      }
+      cb.addEventListener('change', () => {
+        checkState[k] = cb.checked;
+        cb.closest('.m-check-item').classList.toggle('checked', cb.checked);
+        saveJson(CHECK_KEY, checkState);
+      });
+    });
+
+    // Reset button
+    document.getElementById('btnResetMemo').addEventListener('click', () => {
+      if (!confirm('저장된 메모와 검토 상태를 모두 초기화할까요?')) return;
+      userState = {};
+      saveJson(STORAGE_KEY, userState);
+      render();
+    });
+
+    initMode();
+    render();
+  </script>
+</body>
+</html>
