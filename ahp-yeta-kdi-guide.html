@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔍 검색엔진 최적화(SEO) 필수 메타 태그 -->
+    <title>KDI 예비타당성조사 AHP 종합평가 가이드 (극단값 배제·기하평균·B/C 비율 변환) - AHP 마스터</title>
+    <meta name="description" content="예비타당성조사 AHP 종합평가를 실무 관점에서 정리했습니다. 평가 계층 구조와 사전가중치 범위, 극단값 배제(최고·최저 평가자 제외), 기하평균 종합, B/C 비율의 9점 척도 변환, CR 0.15 환류 기준, 종합점수 0.5 판정까지.">
+    <meta name="keywords" content="예비타당성조사 AHP, 예타 종합평가, KDI AHP, 극단값 배제, 기하평균, B/C 비율 9점 척도 변환, 사전가중치, AHP 종합점수 0.5, 예타 환류, 정책성 지역균형발전 가중치">
+    <meta name="author" content="AHP Master">
+    <meta name="robots" content="index,follow">
+
+    <!-- 오픈 그래프 -->
+    <meta property="og:title" content="KDI 예비타당성조사 AHP 종합평가 가이드 (극단값 배제·기하평균·B/C 비율 변환) - AHP 마스터">
+    <meta property="og:description" content="예타 AHP 종합평가의 계층 구조, 사전가중치 범위, 극단값 배제와 기하평균, B/C 비율의 9점 척도 변환까지 실무 순서로 정리.">
+    <meta property="og:image" content="https://www.ahpmaster.com/og_image.png">
+    <meta property="og:url" content="https://www.ahpmaster.com/ahp-yeta-kdi-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AHP 마스터">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KDI 예비타당성조사 AHP 종합평가 가이드">
+    <meta name="twitter:description" content="극단값 배제·기하평균·B/C 비율 변환까지, 예타 AHP 종합평가 실무 정리.">
+    <meta name="twitter:image" content="https://www.ahpmaster.com/og_image.png">
+    <link rel="canonical" href="https://www.ahpmaster.com/ahp-yeta-kdi-guide.html" />
+
+    <meta name="naver-site-verification" content="779d0a996ea692774e4c66121ade70f7e36db465" />
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+    <link rel="alternate" type="application/rss+xml" title="AHP 마스터 RSS" href="https://www.ahpmaster.com/rss.xml">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .guide-body h2, .guide-body h3 { scroll-margin-top: 90px; }
+        .guide-body p { margin-bottom: 1rem; line-height: 1.85; color: #374151; }
+        .guide-body li { line-height: 1.8; color: #374151; }
+        .guide-body table { margin: 1.5rem 0; }
+        .guide-body th, .guide-body td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; }
+        .guide-body thead th { background: #f9fafb; font-weight: 700; color: #111827; }
+        .guide-body code { background: #f3f4f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+        .guide-body details summary { cursor: pointer; }
+    </style>
+
+    <!-- 📄 구조화 데이터: Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "KDI 예비타당성조사 AHP 종합평가 가이드 (극단값 배제·기하평균·B/C 비율 변환)",
+      "description": "예비타당성조사 AHP 종합평가를 실무 관점에서 정리했습니다. 평가 계층 구조와 사전가중치 범위, 극단값 배제, 기하평균 종합, B/C 비율의 9점 척도 변환, CR 0.15 환류 기준, 종합점수 0.5 판정까지.",
+      "image": "https://www.ahpmaster.com/og_image.png",
+      "author": { "@type": "Organization", "name": "AHP Master" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AHP Master",
+        "logo": { "@type": "ImageObject", "url": "https://www.ahpmaster.com/ahp_master_logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ko",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.ahpmaster.com/ahp-yeta-kdi-guide.html" }
+    }
+    </script>
+
+    <!-- 📄 구조화 데이터: FAQPage -->
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "예비타당성조사 AHP 종합점수는 몇 점 이상이면 사업성이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종합점수 0.5 이상이면 사업 시행의 타당성이 있는 것으로 봅니다. AHP 종합점수는 사업 시행과 미시행의 평점 합이 1이 되도록 산출하므로, 0.5를 넘는다는 것은 미시행보다 시행이 더 낫다는 판단이 우세하다는 뜻입니다. 점수는 통상 0.1에서 0.9 사이에 소수점 셋째 자리까지 제시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "극단값 배제는 몇 명을 빼는 것인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현행 예비타당성조사 수행 총괄지침(제71조④)은 종합평점 산정 시 최댓값과 최솟값을 부여한 평가자 2명씩, 즉 위아래 각 2명(총 4명)을 제외한 응답을 활용하도록 규정합니다. 과거 지침과 다수 연구에서는 최고점·최저점 각 1명을 제외하는 방식이 인용되므로, 적용 회차의 지침과 보고서 부록을 반드시 확인해야 합니다. 평가자 수가 적을 때는 제외 인원을 그대로 적용하면 표본이 지나치게 줄어들 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기하평균은 왜 쓰나요? 산술평균과 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AHP의 판단은 ‘2배’, ‘3배’처럼 비율 척도이기 때문입니다. 산술평균은 큰 값 쪽으로 끌려가지만 기하평균은 비율의 곱을 기준으로 하므로, 2배와 8배의 중간을 5가 아니라 4(기하평균)로 봅니다. 가중치와 평점처럼 곱해져서 종합되는 값에는 기하평균이 이론적으로 맞습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "B/C 비율은 어떻게 9점 척도로 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B/C 비율은 그대로 점수로 쓰지 않고 자연로그를 취해 1~9 척도로 사상합니다. B/C가 1.0을 기준선으로 그보다 크면 시행 쪽, 작으면 미시행 쪽에 놓이게 되고, 비율 차이가 클수록 로그값이 커져 높은 점수가 됩니다. 지역낙후도 순위는 로그가 아닌 선형결합으로 변환한다는 점이 다릅니다. 구체적인 구간 설정은 지침 별표와 수행기관의 사업별 방식을 따릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예타 AHP에서도 CR 0.1을 적용하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예비타당성조사는 일반 논문과 달리 CR 0.15를 기준으로 합니다. 총괄지침은 평가자의 응답이 일관성을 확보하지 못하는 경우, 즉 비일관성 비율이 0.15를 초과하는 경우에 환류(feedback) 과정을 거칠 수 있도록 규정합니다. 환류는 평가자에게 재설문을 요청하거나 분과위원회 논의를 거쳐 일관성을 높이는 절차입니다."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="text-gray-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- 내비게이션 바 -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="flex items-center gap-2 py-1">
+                    <img src="ahp_master_logo_compact.svg" alt="AHP Master" class="h-10 sm:h-11 w-auto object-contain" />
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="https://morison.tistory.com/" target="_blank" rel="noopener" class="bg-[#2563EB] text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition shadow-md hover:shadow-blue-400/25 text-sm">
+                        Blog
+                    </a>
+                    <a href="https://www.youtube.com/@jsh214qqqqqq" target="_blank" rel="noopener" class="bg-[#FF0000] text-white p-2.5 rounded-full font-semibold hover:bg-red-700 transition shadow-md hover:shadow-red-400/25 flex items-center justify-center" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 flex-grow">
+        <article class="max-w-3xl mx-auto">
+
+            <nav class="text-sm text-gray-400 mb-6" aria-label="breadcrumb">
+                <a href="/" class="hover:text-indigo-600">홈</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-600">AHP 가이드</span>
+            </nav>
+
+            <p class="text-sm font-bold text-indigo-600 mb-3">AHP 가이드 · 공공평가</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold leading-snug mb-5">
+                KDI 예비타당성조사 AHP 종합평가 가이드
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                예타의 AHP는 일반 논문의 AHP와 규칙이 다릅니다. 사전가중치 범위가 정해져 있고, 평가자 점수에서 극단값을 빼고,
+                비율 지표는 로그로 척도를 바꾸고, CR 기준도 0.15입니다. 실무 순서대로 정리했습니다.
+            </p>
+            <p class="text-sm text-gray-400 mb-10">작성 AHP Master · 2026년 12월 8일 · 읽는 시간 약 14분</p>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-10 text-sm text-amber-900">
+                <strong>먼저 확인하세요.</strong> 이 글은 「예비타당성조사 수행 총괄지침」(기획재정부훈령)의 종합평가 조항을 기준으로 정리한 실무 안내입니다.
+                지침은 개정되므로, 실제 수행 시에는 <strong>해당 연도 최신 총괄지침과 사업별 표준지침</strong>을 함께 확인해야 합니다.
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-12">
+                <p class="font-bold mb-3 text-gray-900">이 글의 순서</p>
+                <ol class="list-decimal list-inside space-y-1 text-sm text-gray-600">
+                    <li><a href="#why" class="hover:text-indigo-600">예타가 AHP를 쓰는 이유</a></li>
+                    <li><a href="#structure" class="hover:text-indigo-600">종합평가 계층 구조</a></li>
+                    <li><a href="#weight" class="hover:text-indigo-600">사전가중치 범위</a></li>
+                    <li><a href="#extreme" class="hover:text-indigo-600">극단값 배제</a></li>
+                    <li><a href="#geo" class="hover:text-indigo-600">기하평균으로 종합하기</a></li>
+                    <li><a href="#bc" class="hover:text-indigo-600">B/C 비율의 9점 척도 변환</a></li>
+                    <li><a href="#score" class="hover:text-indigo-600">종합점수 산출과 0.5 판정</a></li>
+                    <li><a href="#feedback" class="hover:text-indigo-600">CR 0.15와 환류</a></li>
+                    <li><a href="#faq" class="hover:text-indigo-600">자주 묻는 질문</a></li>
+                </ol>
+            </div>
+
+            <div class="guide-body">
+
+            <h2 id="why" class="text-2xl font-bold mt-10 mb-4 pl-3 border-l-4 border-blue-600">예타가 AHP를 쓰는 이유</h2>
+            <p>
+                예비타당성조사는 경제성(B/C 비율), 정책성, 지역균형발전이라는 성격이 다른 세 축을 하나의 판단으로 모아야 합니다.
+                B/C 비율은 1.35처럼 정밀한 숫자로 나오지만, “사업 추진 의지”나 “상위계획과의 부합성”은 숫자가 아닙니다.
+                게다가 B/C 0.9에 고용 2,000명인 사업과 B/C 1.4에 고용 200명인 사업 중 어느 쪽이 나은지는 척도만으로는 비교할 수 없습니다.
+            </p>
+            <p>
+                AHP는 이 이질적인 지표들을 <strong>“사업 시행”과 “사업 미시행”의 상대적 선호</strong>라는 하나의 척도로 통일합니다.
+                최종 결과는 0~1 사이의 종합점수 하나로 나오고, 0.5를 기준으로 판단하기 때문에 정책 결정 과정에서 설명하기도 쉽습니다.
+                예타는 2000년부터 AHP를 종합평가에 적용해 왔고, 2005년 이후에는 경제성·정책성·지역균형발전에 사전가중치를 부여해
+                평가자 간 편차를 통제하고 있습니다.
+            </p>
+
+            <h2 id="structure" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">종합평가 계층 구조</h2>
+            <p>총괄지침의 종합평가 구조를 단순화하면 다음과 같습니다.</p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">계층</th><th class="text-left">구성</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-semibold whitespace-nowrap">목표</td><td>사업 시행 여부 판단 (시행 / 미시행)</td></tr>
+                    <tr><td class="font-semibold whitespace-nowrap">1계층</td><td>경제성 · 정책성 · 지역균형발전 <span class="text-gray-500">(정보화사업은 지역균형발전 대신 기술성으로 대체 가능)</span></td></tr>
+                    <tr><td class="font-semibold whitespace-nowrap">2계층<br>(정책성)</td><td>사업추진 여건 · 정책효과 · 사업별도평가항목(선택)</td></tr>
+                    <tr><td class="font-semibold whitespace-nowrap">2계층<br>(지역균형발전)</td><td>지역낙후도 · 지역낙후도 개선효과 · 지역경제 파급효과</td></tr>
+                    <tr><td class="font-semibold whitespace-nowrap">평가 대상</td><td>사업 시행 대안 vs 사업 미시행 대안</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">
+                경제성은 B/C 분석 결과를, 정책성은 사업추진 여건·정책효과를, 지역균형발전은 낙후도와 파급효과를 담습니다.
+                일반 AHP와 달리 <strong>대안이 “시행/미시행” 두 개</strong>라는 점이 특징입니다. 두 대안만 비교하면 행렬이 2×2가 되어
+                CR이 0이 되므로, 예타의 AHP는 사실상 <strong>가중치 산정</strong>과 <strong>평점 부여</strong>가 본체입니다.
+            </p>
+
+            <h2 id="weight" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">사전가중치 범위</h2>
+            <p>
+                예타는 평가자마다 항목별 중요도를 크게 다르게 보는 문제를 막기 위해, 1계층 항목에 <strong>사전가중치(범위)</strong>를 미리 제시합니다.
+                평가자는 이 범위 안에서 쌍대비교를 하게 됩니다.
+            </p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">사업 유형</th><th class="text-left">1계층 가중치 범위</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>건설사업 (비수도권)</td><td>경제성 30~45% · 정책성 25~40% · 지역균형발전 30~40%</td></tr>
+                    <tr><td>건설사업 (수도권)</td><td>경제성 60~70% · 정책성 30~40%</td></tr>
+                    <tr><td>정보화사업 (B/C 분석)</td><td>경제성 40~50% · 기술성 30~40% · 정책성 20~30%</td></tr>
+                    <tr><td>정보화사업 (E/C 분석)</td><td>경제성 30~40% · 기술성 40~50% · 정책성 20~30%</td></tr>
+                    <tr><td>기타 재정사업 (B/C 분석)</td><td>경제성 25~50% · 정책성 50~75%</td></tr>
+                    <tr><td>기타 재정사업 (E/C 분석)</td><td>경제성 20~40% · 정책성 60~80%</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">
+                정책성 내부의 2계층 가중치도 별도 범위가 있습니다. 사업별도평가항목이 없으면 사업추진 여건 30~40%·정책효과 60~70%,
+                있으면 사업추진 여건 20~30%·정책효과 50~60%·사업별도평가항목 20~30%입니다.
+            </p>
+            <p class="text-sm text-gray-500 bg-gray-50 border-l-4 border-gray-300 p-4 rounded">
+                실무 포인트: 사전가중치는 <strong>“평가자 편차를 줄이기 위한 장치”</strong>이지 평가 결과를 고정하는 장치가 아닙니다.
+                평가자가 범위 안에서 어떤 값을 골랐는지(실제가중치)는 결과 해석에서 반드시 함께 봐야 합니다. 같은 사업이라도 실제가중치 구성에 따라
+                종합점수가 크게 달라집니다.
+            </p>
+
+            <h2 id="extreme" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">극단값 배제</h2>
+            <p>
+                평가자가 20~30명이면 한두 명의 극단적 점수가 평균을 흔듭니다. 예타는 이를 막기 위해
+                <strong>최댓값과 최솟값을 준 평가자를 제외</strong>하고 나머지로 평균을 냅니다.
+            </p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>현행 총괄지침(제71조④)</strong> — 종합평점 산정 시 최댓값과 최솟값을 부여한 평가자 <strong>2명씩</strong>을 제외한 응답을 활용합니다(위·아래 각 2명, 총 4명).</li>
+                <li><strong>과거 지침·다수 연구</strong> — 최고점 1명, 최저점 1명을 제외하는 방식이 널리 인용됩니다. 적용 회차의 지침을 확인해야 하는 이유입니다.</li>
+                <li><strong>적용 단위</strong> — “대안별 종합평점”에서 배제합니다. 항목별로 배제 인원을 달리하면 결과 해석이 어려워지므로, 보통은 종합평점 단계에서 한 번 적용합니다.</li>
+            </ul>
+            <p>
+                주의할 점은 <strong>배제 후 표본</strong>입니다. 평가자가 7명인데 4명을 빼면 3명의 평균이 되어 대표성이 사라집니다.
+                지침의 인원을 기계적으로 적용하기보다 분과위원회에서 표본 규모와 배제 규칙을 먼저 합의해 두는 것이 안전합니다.
+                배제 규칙은 보고서에 명시해야 하며, “누가 제외되었는지”가 아니라 “어떤 규칙으로 몇 명을 제외했는지”를 적습니다.
+            </p>
+
+            <h2 id="geo" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">기하평균으로 종합하기</h2>
+            <p>
+                평가자 여러 명의 가중치와 평점을 하나로 모을 때는 <strong>산술평균이 아니라 기하평균</strong>을 씁니다.
+                AHP의 판단이 “2배”, “3배” 같은 <strong>비율 척도</strong>이기 때문입니다.
+            </p>
+            <p class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm text-gray-700">
+                두 평가자가 어떤 항목의 중요도를 2와 8로 평가했다면 —<br>
+                산술평균은 (2+8)/2 = <strong>5</strong>, 기하평균은 √(2×8) = <strong>4</strong>.<br>
+                비율의 중간은 5가 아니라 4입니다. 2에서 4는 2배, 4에서 8도 2배이기 때문입니다.
+            </p>
+            <p>집단 종합에는 두 가지 방식이 있고, 어느 쪽을 택했는지 밝혀야 합니다.</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>AIJ (Aggregate Individual Judgments)</strong> — 개별 쌍대비교값을 먼저 기하평균해 하나의 집단 행렬을 만들고, 그 행렬에서 가중치를 계산합니다. 계산이 단순하고 널리 쓰입니다.</li>
+                <li><strong>AIP (Aggregate Individual Priorities)</strong> — 개별 응답자마다 가중치를 먼저 구한 뒤, 그 가중치들을 기하평균합니다. 전문가 집단의 개별 판단을 보존하려는 연구에서 선호됩니다.</li>
+            </ul>
+            <p>
+                예타 실무에서는 평가항목별 가중치와 평점을 여러 평가자의 기하평균으로 산정하는 방식이 쓰입니다.
+                어떤 방식을 쓰든 <strong>CR을 통과한 응답만</strong> 종합에 넣어야 합니다. CR이 무너진 응답을 섞으면 집단 결과 전체가 왜곡됩니다.
+            </p>
+
+            <h2 id="bc" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">B/C 비율의 9점 척도 변환</h2>
+            <p>
+                예타 AHP에서 가장 헷갈리는 부분입니다. B/C 비율은 이미 정밀한 숫자인데, AHP는 1~9 척도를 요구합니다.
+                <strong>1.35를 그대로 1.35점으로 넣으면 안 되고</strong>, 다른 정성 항목과 같은 잣대가 되도록 척도를 변환해야 합니다.
+            </p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>로그 변환</strong> — B/C에 자연로그를 취해 1~9 척도로 사상합니다. B/C가 1.0에서 2.0으로 가는 것은 2배이고, 2.0에서 4.0으로 가는 것도 2배입니다. 선형으로 매기면 후자의 차이가 과대평가되므로 로그를 씁니다.</li>
+                <li><strong>1.0 기준선</strong> — B/C 1.0은 “편익과 비용이 같다”는 경제성의 경계입니다. 척도의 중간(5) 근처에 두고, 1.0보다 크면 시행 쪽, 작으면 미시행 쪽에 놓습니다.</li>
+                <li><strong>1 미만은 역수</strong> — B/C 0.8은 1/0.8 = 1.25만큼 “미시행이 우세”하다는 뜻이므로, 대칭이 되도록 역수를 취해 1 미만 구간에 배치합니다.</li>
+                <li><strong>지역낙후도는 선형</strong> — 지역낙후도 순위는 로그가 아니라 순위의 선형결합으로 9점 척도에 대응시킨다는 점이 다릅니다.</li>
+            </ul>
+            <p>
+                구체적인 구간(어디를 5로, 어디를 7로 둘지)은 총괄지침의 평점 부여 방식(별표)과 수행기관의 사업별 방식을 따릅니다.
+                보고서에는 <strong>“B/C를 어떤 식으로 척도화했는지”</strong>를 한 줄이라도 남겨야 합니다. 이 한 줄이 없으면
+                심사에서 결과 전체의 신뢰도를 의심받습니다.
+            </p>
+            <p class="text-sm text-gray-500 bg-gray-50 border-l-4 border-gray-300 p-4 rounded">
+                실무 팁: B/C가 1.0 부근(0.95~1.05)인 사업은 척도 변환 방식에 따라 종합점수가 크게 흔들립니다.
+                이런 사업은 변환 방식을 바꿔 가며 민감도 분석을 해 두면, “경제성이 애매한 사업”이라는 사실을 결과로 설명할 수 있습니다.
+            </p>
+
+            <h2 id="score" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">종합점수 산출과 0.5 판정</h2>
+            <p>
+                1계층 가중치에 각 항목의 평점을 곱해 더하면 종합점수가 됩니다. 건설사업(비수도권) 예시로 계산해 보겠습니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">평가항목</th><th>가중치</th><th>평점</th><th>기여도</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left">경제성</td><td>0.40</td><td>0.55</td><td>0.2200</td></tr>
+                    <tr><td class="text-left">정책성</td><td>0.30</td><td>0.62</td><td>0.1860</td></tr>
+                    <tr><td class="text-left">지역균형발전</td><td>0.30</td><td>0.48</td><td>0.1440</td></tr>
+                    <tr><td class="text-left font-semibold">종합점수</td><td class="font-semibold">1.00</td><td>—</td><td class="font-bold text-indigo-600">0.5500</td></tr>
+                </tbody>
+            </table>
+            <p>
+                0.55 ≥ 0.5이므로 이 사업은 시행 쪽 판단이 우세합니다. 여기서 <strong>경제성 평점 0.55는 B/C 비율이 아니라 변환된 척도의 값</strong>입니다.
+                B/C 1.0이 0.5 근처라면 0.55는 “경제성이 아주 조금 우세”하다는 뜻이고, 0.8이라면 상당히 우세하다는 뜻입니다.
+                종합점수만 보고하면 이 차이가 사라지므로, 항목별 기여도 표를 함께 제시하는 것이 좋습니다.
+            </p>
+            <p class="text-sm text-gray-600">
+                참고로 AHP 종합점수는 통상 0.1에서 0.9 사이에 소수점 셋째 자리까지 제시되며, 9점 척도의 구조상
+                B/C나 지역낙후도 순위와 종합점수의 관계는 선형이 아니라 S자 형태의 비선형 관계를 보입니다.
+                선행연구(정동호·김의준, 2020, 예산정책연구)가 이 비선형성을 로짓 모형으로 다룬 것도 같은 이유입니다.
+            </p>
+
+            <h2 id="feedback" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">CR 0.15와 환류</h2>
+            <p>
+                예타의 일관성 기준은 일반 논문의 0.1이 아니라 <strong>0.15</strong>입니다. 총괄지침은 다음 중 어느 하나에 해당하면
+                <strong>환류(feedback)</strong> 과정을 거칠 수 있도록 규정합니다.
+            </p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li>평가자의 응답이 일관성을 확보하지 못한 경우 — <strong>비일관성 비율(CR)이 0.15를 초과</strong></li>
+                <li>평가자가 재설문 의사를 밝힌 경우</li>
+                <li>종합평가의 공정성·객관성이 현저히 훼손되었다고 분과위원 과반수가 인정한 경우</li>
+            </ul>
+            <p>
+                환류는 평가자를 나무라는 절차가 아니라, 판단의 근거를 다시 확인하게 하는 절차입니다. 실무에서는
+                모순이 큰 문항을 특정해 “이 두 항목 중 어느 쪽이 더 중요한지 다시 한 번 여쭙겠습니다”의 형태로 접근합니다.
+                CR 진단 방법은 <a href="./ahp-cr-consistency-guide.html" class="text-indigo-600 font-semibold underline decoration-1 underline-offset-2 hover:text-indigo-800">AHP 일관성 비율(CR) 실무 가이드</a>에 정리해 두었습니다.
+            </p>
+
+            <h2 class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">예타 AHP 실무 체크리스트</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li>적용 회차의 <strong>최신 총괄지침</strong>과 사업 유형별 표준지침을 확인했는가</li>
+                <li>사업 유형에 맞는 <strong>사전가중치 범위</strong>를 제시했는가 (범위를 벗어난 응답은 재확인)</li>
+                <li>정책성 2계층(사업추진 여건·정책효과·사업별도평가항목) 가중치 범위를 적용했는가</li>
+                <li><strong>B/C 척도 변환식</strong>을 문서화했는가 (로그 변환, 1.0 기준, 1 미만 역수 처리)</li>
+                <li>평가자 수 대비 <strong>극단값 배제 인원</strong>이 타당한가 (배제 후 표본 확인)</li>
+                <li>가중치·평점 종합에 <strong>기하평균</strong>을 썼고, AIJ/AIP 중 무엇인지 밝혔는가</li>
+                <li>CR 0.15 초과 응답을 <strong>환류</strong>로 처리했고, 처리 내역을 남겼는가</li>
+                <li>종합점수와 함께 <strong>항목별 기여도</strong>와 실제가중치를 제시했는가</li>
+                <li>B/C 1.0 부근 사업은 <strong>척도 변환 민감도 분석</strong>을 했는가</li>
+            </ul>
+
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-10 text-center">
+                <p class="font-bold text-gray-900 mb-2">예타 AHP 계산, 수작업 없이</p>
+                <p class="text-sm text-gray-600 mb-5">AHP 마스터는 극단값 배제, 기하평균 종합, 정량데이터(B/C 비율)의 쌍대비교 척도 변환을 자동화합니다. 예타 종합평가 전용 모드로 바로 시작할 수 있습니다.</p>
+                <a href="https://app.ahpmaster.com/?mode=yeta" target="_blank" rel="noopener" class="inline-block bg-slate-800 text-white px-7 py-3.5 rounded-xl font-bold hover:bg-slate-900 transition shadow-lg hover:shadow-slate-500/40">
+                    예비타당성 종합평가(AHP) 시작하기 →
+                </a>
+            </div>
+
+            <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">자주 묻는 질문</h2>
+            <div class="space-y-3 mb-6">
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">예비타당성조사 AHP 종합점수는 몇 점 이상이면 사업성이 있나요?</summary>
+                    <p class="mt-3 text-sm">종합점수 0.5 이상이면 사업 시행의 타당성이 있는 것으로 봅니다. AHP 종합점수는 사업 시행과 미시행의 평점 합이 1이 되도록 산출하므로, 0.5를 넘는다는 것은 미시행보다 시행이 더 낫다는 판단이 우세하다는 뜻입니다. 점수는 통상 0.1에서 0.9 사이에 소수점 셋째 자리까지 제시됩니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">극단값 배제는 몇 명을 빼는 것인가요?</summary>
+                    <p class="mt-3 text-sm">현행 예비타당성조사 수행 총괄지침(제71조④)은 종합평점 산정 시 최댓값과 최솟값을 부여한 평가자 2명씩, 즉 위아래 각 2명(총 4명)을 제외한 응답을 활용하도록 규정합니다. 과거 지침과 다수 연구에서는 최고점·최저점 각 1명을 제외하는 방식이 인용되므로, 적용 회차의 지침과 보고서 부록을 반드시 확인해야 합니다. 평가자 수가 적을 때는 제외 인원을 그대로 적용하면 표본이 지나치게 줄어들 수 있습니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">기하평균은 왜 쓰나요? 산술평균과 무엇이 다른가요?</summary>
+                    <p class="mt-3 text-sm">AHP의 판단은 ‘2배’, ‘3배’처럼 비율 척도이기 때문입니다. 산술평균은 큰 값 쪽으로 끌려가지만 기하평균은 비율의 곱을 기준으로 하므로, 2배와 8배의 중간을 5가 아니라 4(기하평균)로 봅니다. 가중치와 평점처럼 곱해져서 종합되는 값에는 기하평균이 이론적으로 맞습니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">B/C 비율은 어떻게 9점 척도로 바꾸나요?</summary>
+                    <p class="mt-3 text-sm">B/C 비율은 그대로 점수로 쓰지 않고 자연로그를 취해 1~9 척도로 사상합니다. B/C가 1.0을 기준선으로 그보다 크면 시행 쪽, 작으면 미시행 쪽에 놓이게 되고, 비율 차이가 클수록 로그값이 커져 높은 점수가 됩니다. 지역낙후도 순위는 로그가 아닌 선형결합으로 변환한다는 점이 다릅니다. 구체적인 구간 설정은 지침 별표와 수행기관의 사업별 방식을 따릅니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">예타 AHP에서도 CR 0.1을 적용하나요?</summary>
+                    <p class="mt-3 text-sm">예비타당성조사는 일반 논문과 달리 CR 0.15를 기준으로 합니다. 총괄지침은 평가자의 응답이 일관성을 확보하지 못하는 경우, 즉 비일관성 비율이 0.15를 초과하는 경우에 환류(feedback) 과정을 거칠 수 있도록 규정합니다. 환류는 평가자에게 재설문을 요청하거나 분과위원회 논의를 거쳐 일관성을 높이는 절차입니다.</p>
+                </details>
+            </div>
+
+            <h2 class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">이어서 읽으면 좋은 가이드</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <a href="./ahp-online-survey-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 쌍대비교 온라인 설문지 생성 및 무료 배포 가이드 →</span>
+                </a>
+                <a href="./ahp-analysis-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 분석 방법: 단계별 가이드 (예시 포함) →</span>
+                </a>
+                <a href="./fuzzy-ahp-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">퍼지(Fuzzy) AHP란? 일반 AHP와의 차이 →</span>
+                </a>
+                <a href="./ahp-cr-consistency-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁 →</span>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500">
+                홈에서 서비스 전체 보기 — <a href="/" class="text-indigo-600 underline">AHP 분석 프로그램 AHP 마스터</a>
+            </p>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center">
+        <p class="mb-2 font-bold text-gray-300">AHP Master</p>
+        <p class="text-sm">Copyright © 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

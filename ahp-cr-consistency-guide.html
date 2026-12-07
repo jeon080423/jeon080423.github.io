@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔍 검색엔진 최적화(SEO) 필수 메타 태그 -->
+    <title>AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법 - AHP 마스터</title>
+    <meta name="description" content="AHP 일관성 비율(CR)을 0.1 미만으로 맞추는 실무 팁 10가지와 모순된 문항을 찾아내는 진단법을 실제 행렬 예시로 설명합니다. 논문에 CR을 보고하는 표준 형식과 심사 지적 대응 문장까지 정리했습니다.">
+    <meta name="keywords" content="AHP 일관성 비율, CR 0.1, 일관성 지수 CI, 난수지수 RI, AHP CR 계산, AHP 재설문, AHP 논문 CR 보고, 쌍대비교 모순, AHP 심사 대응, 일관성 검증">
+    <meta name="author" content="AHP Master">
+    <meta name="robots" content="index,follow">
+
+    <!-- 오픈 그래프 -->
+    <meta property="og:title" content="AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법 - AHP 마스터">
+    <meta property="og:description" content="CR이 왜 무너지는지, 어느 문항이 범인인지 찾아내고, 논문에 어떻게 보고할지까지. 실제 행렬 숫자로 확인하세요.">
+    <meta property="og:image" content="https://www.ahpmaster.com/og_image.png">
+    <meta property="og:url" content="https://www.ahpmaster.com/ahp-cr-consistency-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AHP 마스터">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법">
+    <meta name="twitter:description" content="CR이 무너지는 원인과 모순 문항 진단법, 논문 보고 형식까지 한 번에 정리.">
+    <meta name="twitter:image" content="https://www.ahpmaster.com/og_image.png">
+    <link rel="canonical" href="https://www.ahpmaster.com/ahp-cr-consistency-guide.html" />
+
+    <meta name="naver-site-verification" content="779d0a996ea692774e4c66121ade70f7e36db465" />
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+    <link rel="alternate" type="application/rss+xml" title="AHP 마스터 RSS" href="https://www.ahpmaster.com/rss.xml">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .guide-body h2, .guide-body h3 { scroll-margin-top: 90px; }
+        .guide-body p { margin-bottom: 1rem; line-height: 1.85; color: #374151; }
+        .guide-body li { line-height: 1.8; color: #374151; }
+        .guide-body table { margin: 1.5rem 0; }
+        .guide-body th, .guide-body td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; }
+        .guide-body thead th { background: #f9fafb; font-weight: 700; color: #111827; }
+        .guide-body code { background: #f3f4f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+        .guide-body details summary { cursor: pointer; }
+    </style>
+
+    <!-- 📄 구조화 데이터: Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법",
+      "description": "AHP 일관성 비율(CR)을 0.1 미만으로 맞추는 실무 팁과 모순된 문항을 찾아내는 진단법을 실제 행렬 예시로 설명합니다. 논문에 CR을 보고하는 표준 형식과 심사 지적 대응 문장까지 정리했습니다.",
+      "image": "https://www.ahpmaster.com/og_image.png",
+      "author": { "@type": "Organization", "name": "AHP Master" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AHP Master",
+        "logo": { "@type": "ImageObject", "url": "https://www.ahpmaster.com/ahp_master_logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ko",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.ahpmaster.com/ahp-cr-consistency-guide.html" }
+    }
+    </script>
+
+    <!-- 📄 구조화 데이터: FAQPage -->
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "CR이 0.1을 넘으면 그 응답은 반드시 버려야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "버리는 것이 유일한 답은 아닙니다. 먼저 모순이 큰 문항을 찾아 응답자에게 그 부분만 다시 묻는 재설문이 원칙입니다. 재설문이 불가능하면 해당 응답자의 그 행렬만 분석에서 제외하고, 제외 기준과 건수를 논문에 명시해야 합니다. 응답을 임의로 수정해 CR을 낮추는 것은 데이터 조작이므로 해서는 안 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평가 항목이 많을수록 CR이 높아지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "그렇습니다. 비교 대상이 늘어나면 사람이 전체 관계를 동시에 일관되게 유지하기 어려워져 CR이 상승합니다. 같은 계층의 항목이 7개를 넘으면 CR이 급격히 나빠지는 경향이 있으므로, 항목이 많다면 계층을 한 단계 더 나누어 각 행렬의 크기를 줄이는 것이 가장 효과적인 해법입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일관성이 완전히 0인 응답이 오히려 의심스러운 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CR이 정확히 0이거나 지나치게 작으면 응답자가 실제로 판단하지 않고 첫 문항의 비율을 기계적으로 반복했을 가능성이 있습니다. 실제 전문가 판단에는 어느 정도의 흔들림이 정상적으로 존재합니다. 그래서 CR 분포가 0 근처에 비정상적으로 몰려 있는지 함께 확인하는 것이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RI(난수지수) 표는 어디서 가져와야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saaty(1980)의 원표를 인용하는 것이 가장 일반적입니다(n=1~10: 0, 0, 0.58, 0.90, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49). 이후 시뮬레이션으로 RI를 다시 산출한 연구(Golden & Wang 1989 등)도 있으므로, 사용한 표의 출처를 각주로 밝히면 심사에서 문제되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "응답자별 CR과 전체 CR 중 무엇을 보고해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "둘 다 보고하는 것이 안전합니다. 응답자별 CR의 평균·최댓값·표준편차를 제시하고, 각 행렬(평가기준, 대안 비교)별 λmax·CI·RI·CR 표를 함께 넣으세요. 평균만 보고하면 특정 행렬 하나가 붕괴한 사실이 가려질 수 있습니다."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="text-gray-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- 내비게이션 바 -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="flex items-center gap-2 py-1">
+                    <img src="ahp_master_logo_compact.svg" alt="AHP Master" class="h-10 sm:h-11 w-auto object-contain" />
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="https://morison.tistory.com/" target="_blank" rel="noopener" class="bg-[#2563EB] text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition shadow-md hover:shadow-blue-400/25 text-sm">
+                        Blog
+                    </a>
+                    <a href="https://www.youtube.com/@jsh214qqqqqq" target="_blank" rel="noopener" class="bg-[#FF0000] text-white p-2.5 rounded-full font-semibold hover:bg-red-700 transition shadow-md hover:shadow-red-400/25 flex items-center justify-center" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 flex-grow">
+        <article class="max-w-3xl mx-auto">
+
+            <nav class="text-sm text-gray-400 mb-6" aria-label="breadcrumb">
+                <a href="/" class="hover:text-indigo-600">홈</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-600">AHP 가이드</span>
+            </nav>
+
+            <p class="text-sm font-bold text-indigo-600 mb-3">AHP 가이드 · 실무</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold leading-snug mb-5">
+                AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                AHP 설문에서 분석 가능한 응답이 절반도 안 남는 가장 흔한 이유는 CR입니다.
+                왜 CR이 무너지는지, 모순이 생긴 문항이 정확히 어느 쌍인지 찾아내는 방법, 그리고 심사위원에게 어떻게 보고할지를 정리했습니다.
+            </p>
+            <p class="text-sm text-gray-400 mb-10">작성 AHP Master · 2026년 12월 8일 · 읽는 시간 약 13분</p>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-12">
+                <p class="font-bold mb-3 text-gray-900">이 글의 순서</p>
+                <ol class="list-decimal list-inside space-y-1 text-sm text-gray-600">
+                    <li><a href="#what" class="hover:text-indigo-600">CR은 무엇을 측정하는가</a></li>
+                    <li><a href="#ri" class="hover:text-indigo-600">RI 표와 기준값 선택</a></li>
+                    <li><a href="#why" class="hover:text-indigo-600">CR이 높아지는 여섯 가지 원인</a></li>
+                    <li><a href="#tips" class="hover:text-indigo-600">0.1 미만으로 맞추는 실무 팁 10가지</a></li>
+                    <li><a href="#culprit" class="hover:text-indigo-600">모순 문항 찾아내기 (진단 예시)</a></li>
+                    <li><a href="#drop" class="hover:text-indigo-600">그래도 안 될 때의 처리 순서</a></li>
+                    <li><a href="#report" class="hover:text-indigo-600">논문에 CR을 보고하는 형식</a></li>
+                    <li><a href="#faq" class="hover:text-indigo-600">자주 묻는 질문</a></li>
+                </ol>
+            </div>
+
+            <div class="guide-body">
+
+            <h2 id="what" class="text-2xl font-bold mt-10 mb-4 pl-3 border-l-4 border-blue-600">CR은 무엇을 측정하는가</h2>
+            <p>
+                쌍대비교 행렬이 완벽히 일관되면 <code>a<sub>ij</sub> = w<sub>i</sub> / w<sub>j</sub></code>가 성립하고
+                최대 고유치 λ<sub>max</sub>는 정확히 n이 됩니다. 현실의 응답은 그렇지 않으므로 λ<sub>max</sub>가 n보다 커지고,
+                그 초과분을 항목 수로 나눈 것이 <strong>일관성 지수(CI)</strong>입니다.
+            </p>
+            <p class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-700">
+                CI = (λ<sub>max</sub> − n) / (n − 1)<br>
+                CR = CI / RI
+            </p>
+            <p>
+                RI는 “무작위로 만든 행렬에서 우연히 나올 수 있는 CI의 평균”입니다. 즉 CR은
+                <strong>“이 정도 모순이 실수인지, 무작위 잡음인지”</strong>를 비교하는 지표입니다. CR이 0.1이면
+                우연 수준의 10% 정도만 추가 모순이 있다는 뜻이고, 1.0이면 사람의 판단이 무작위 응답과 구별되지 않는다는 뜻입니다.
+            </p>
+            <p>
+                이 0.1이라는 기준은 Saaty가 제시한 경험칙(rule of thumb)입니다. 이론적으로 도출된 값이 아니라는 점은
+                비판의 대상이기도 하지만, 수십 년간 축적된 관행이라 논문에서는 그대로 인용하는 것이 안전합니다.
+            </p>
+
+            <h2 id="ri" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">RI 표와 기준값 선택</h2>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-semibold">RI</td><td>0</td><td>0</td><td>0.58</td><td>0.90</td><td>1.12</td><td>1.24</td><td>1.32</td><td>1.41</td><td>1.45</td><td>1.49</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">Saaty(1980)의 원표. n=1, 2는 비교 대상이 하나뿐이어서 CR이 정의되지 않으므로 항상 0으로 봅니다.</p>
+            <h3 class="text-lg font-bold mt-8 mb-3">어떤 기준을 적용할 것인가</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>0.1 (가장 일반적)</strong> — 국내외 AHP 논문·보고서의 기본값입니다. 특별한 이유가 없다면 이 값을 쓰세요.</li>
+                <li><strong>n별 차등 (0.05 / 0.08~0.09 / 0.10)</strong> — 일부 문헌은 n=3에서 0.05, n=4에서 0.08~0.09, n≥5에서 0.10을 권고합니다. 항목이 3개뿐인데 CR 0.09를 통과시키는 것이 느슨하다고 느껴진다면 이 기준이 더 엄격합니다.</li>
+                <li><strong>0.15 (KDI 예비타당성조사)</strong> — 예타 총괄지침은 CR이 0.15를 초과하면 환류(feedback)하도록 규정합니다. 제도 평가에서는 이 기준을 따라야 합니다.</li>
+                <li><strong>0.2 (관대 기준)</strong> — “허용 가능한 평가”로 보는 연구도 있지만, 심사에서 “기준이 느슨하다”는 지적을 받을 수 있습니다. 표본이 극히 적은 탐색적 연구가 아니라면 권하지 않습니다.</li>
+            </ul>
+
+            <h2 id="why" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">CR이 높아지는 여섯 가지 원인</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>① 항목 수가 너무 많다.</strong> 비교 대상이 늘면 사람이 전체 관계를 동시에 유지할 수 없습니다. n=5를 넘어가면 CR이 눈에 띄게 나빠집니다.</li>
+                <li><strong>② 기준의 정의가 모호하다.</strong> “성능”에 무엇이 포함되는지 응답자마다 다르게 이해하면 같은 응답 안에서도 일관성이 깨집니다.</li>
+                <li><strong>③ 개념이 겹치는 항목이 있다.</strong> “가격”과 “유지비”처럼 상관이 높은 항목은 서로 다른 방향으로 평가되기 쉽습니다.</li>
+                <li><strong>④ 척도 방향이 뒤집혀 있다.</strong> 문항마다 왼쪽이 A인지 오른쪽이 A인지 헷갈리면 역수로 답하게 됩니다. 온라인 설문에서 가장 흔한 사고입니다.</li>
+                <li><strong>⑤ 9점을 남발한다.</strong> “압도적으로 중요”를 습관처럼 고르면 비율이 과장되어 모순이 커집니다.</li>
+                <li><strong>⑥ 판단 근거가 없이 답한다.</strong> 문항이 많으면 뒤로 갈수록 성의 없이 응답하게 됩니다. 30문항을 넘으면 응답 시간과 CR을 함께 점검하세요.</li>
+            </ul>
+
+            <h2 id="tips" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">0.1 미만으로 맞추는 실무 팁 10가지</h2>
+            <ol class="list-decimal pl-6 mb-4 space-y-2">
+                <li><strong>계층을 한 단계 더 나눠라.</strong> 효과가 가장 큽니다. 9개 항목을 3개씩 3개 상위 기준으로 묶으면 각 행렬이 3×3이 되어 CR이 급격히 안정됩니다.</li>
+                <li><strong>항목 정의를 설문 첫 장에 명시하라.</strong> “가격 = 구매가 + 3년 유지비”처럼 계산 범위를 못 박으면 모순이 줄어듭니다.</li>
+                <li><strong>척도 방향을 고정하라.</strong> 모든 문항에서 왼쪽을 “더 중요한 항목”으로 두고, 응답자에게 예시 1문항을 먼저 풀게 하세요.</li>
+                <li><strong>가장 중요한 항목을 먼저 정하게 하라.</strong> “이 중 가장 중요한 것은?”을 먼저 묻고 쌍대비교로 넘어가면 전체 기준틀이 잡혀 일관성이 올라갑니다.</li>
+                <li><strong>9점 사용을 자제하도록 안내하라.</strong> “7 이상은 정말 압도적인 경우에만”이라는 문구를 넣는 것만으로 CR이 개선됩니다.</li>
+                <li><strong>실시간 검증을 켜라.</strong> 응답 도중 CR이 기준을 넘으면 경고를 띄우고, 모순이 큰 문항으로 되돌려 보내는 기능(AHP 마스터의 스마트 보정 안내)을 쓰면 회수율이 크게 달라집니다.</li>
+                <li><strong>문항 수를 줄여라.</strong> 4개 항목이면 6문항, 5개면 10문항입니다. 이론적 완결성을 조금 포기하더라도 20문항 이내가 응답 품질에 유리합니다.</li>
+                <li><strong>응답 시간을 기록하라.</strong> 10문항을 30초에 끝낸 응답은 CR을 보기 전에 이미 의심 대상입니다.</li>
+                <li><strong>재설문을 전제로 설계하라.</strong> “일관성이 낮으면 다시 여쭙겠다”고 사전에 알리고 이메일·연락처를 받아 두면 CR 초과 응답 회수가 훨씬 쉬워집니다.</li>
+                <li><strong>그룹 AHP에서는 개별 CR을 먼저 걸러라.</strong> 응답자별로 CR을 통과한 행렬만 모아 기하평균으로 종합해야 합니다. CR이 나쁜 응답을 섞으면 집단 결과 전체가 왜곡됩니다.</li>
+            </ol>
+
+            <h2 id="culprit" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">모순 문항 찾아내기 (진단 예시)</h2>
+            <p>
+                CR이 0.1을 넘었다면 “어느 쌍이 문제인지”를 찾아야 합니다. 방법은 간단합니다.
+                가중치로부터 유도되는 비율 <code>w<sub>i</sub>/w<sub>j</sub></code>와 응답값 <code>a<sub>ij</sub></code>를 비교해,
+                <strong>1에서 멀어진 원소</strong>를 찾으면 됩니다(편차 = <code>a<sub>ij</sub> × w<sub>j</sub>/w<sub>i</sub></code>, 일관된 행렬에서는 모두 1).
+            </p>
+            <p>
+                아래는 4개 기준에 대한 응답입니다. λ<sub>max</sub> = 4.264, CI = 0.088, RI = 0.90 → <strong>CR = 0.098</strong>로 아슬아슬하게 통과한 경우입니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">기준</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>가중치</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">C1</td><td>1</td><td>9</td><td>1/5</td><td>3</td><td>0.2377</td></tr>
+                    <tr><td class="text-left font-semibold">C2</td><td>1/9</td><td>1</td><td>1/9</td><td>1/3</td><td>0.0394</td></tr>
+                    <tr><td class="text-left font-semibold">C3</td><td>5</td><td>9</td><td>1</td><td>5</td><td>0.6241</td></tr>
+                    <tr><td class="text-left font-semibold">C4</td><td>1/3</td><td>3</td><td>1/5</td><td>1</td><td>0.0988</td></tr>
+                </tbody>
+            </table>
+            <p>편차 표를 계산하면 다음과 같습니다.</p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">편차 a<sub>ij</sub>·w<sub>j</sub>/w<sub>i</sub></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">C1</td><td>1.000</td><td>1.493</td><td class="bg-red-50 font-bold text-red-600">0.525</td><td>1.246</td></tr>
+                    <tr><td class="text-left font-semibold">C2</td><td>0.670</td><td>1.000</td><td>1.759</td><td>0.835</td></tr>
+                    <tr><td class="text-left font-semibold">C3</td><td class="bg-red-50 font-bold text-red-600">1.904</td><td>0.568</td><td>1.000</td><td>0.791</td></tr>
+                    <tr><td class="text-left font-semibold">C4</td><td>0.802</td><td>1.198</td><td>1.264</td><td>1.000</td></tr>
+                </tbody>
+            </table>
+            <p>
+                가장 크게 어긋난 쌍은 <strong>C1–C3</strong>입니다. 응답자는 C3가 C1보다 5배 중요하다(1/5)고 답했지만,
+                나머지 응답들로부터 유도되는 비율은 약 2.6배입니다. <strong>이 한 쌍을 1/3로 다시 물으면</strong>
+                CR은 0.098에서 <strong>0.043</strong>으로 떨어집니다. 가중치도 0.2845 · 0.0418 · 0.5666 · 0.1071로 크게 바뀌지 않습니다.
+            </p>
+            <p class="text-sm text-gray-500 bg-gray-50 border-l-4 border-gray-300 p-4 rounded">
+                진단의 핵심은 “가장 큰 편차 한 쌍만 고쳐도 대부분 해결된다”는 점입니다. 모든 문항을 다시 묻는 대신 그 쌍만 확인 질문으로 보내면
+                응답자 부담이 줄고 회수율이 올라갑니다. 3개 항목(3×3)이라면 모순이 있는 삼각형이 반드시 하나 존재하므로,
+                세 쌍 중 두 쌍이 가리키는 세 번째 쌍이 범인입니다.
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">3×3 예시: CR 0.221 → 0</h3>
+            <p>
+                “A가 B보다 3배, B가 C보다 3배 중요한데 A는 C보다 2배만 중요하다”고 답한 경우입니다.
+                λ<sub>max</sub> = 3.257, CI = 0.128, RI = 0.58 → <strong>CR = 0.221</strong>로 실격입니다.
+                A–C를 9로 고치면 (3×3 = 9) λ<sub>max</sub> = 3.000, CR = 0이 됩니다. 즉 이 응답은 <strong>한 문항의 실수</strong>이지,
+                판단 능력의 문제가 아닙니다. 그래서 재설문이 원칙입니다.
+            </p>
+
+            <h2 id="drop" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">그래도 안 될 때의 처리 순서</h2>
+            <ol class="list-decimal pl-6 mb-4 space-y-2">
+                <li><strong>재설문</strong> — 가장 먼저 시도할 정공법. 진단으로 찾은 1~2개 문항만 다시 묻는 “부분 재설문”도 인정됩니다. 방법과 건수를 논문에 적으세요.</li>
+                <li><strong>해당 행렬만 제외</strong> — 응답자가 재설문에 응하지 않을 때, 그 응답자의 특정 행렬(예: 대안 비교)만 분석에서 빼고 나머지는 살립니다. 어떤 행렬을 몇 건 제외했는지 명시해야 합니다.</li>
+                <li><strong>응답자 전체 제외</strong> — 여러 행렬이 동시에 무너졌다면 판단 자체를 신뢰할 수 없습니다. 전체 제외 후 유효 응답률을 보고합니다.</li>
+                <li><strong>민감도 분석으로 병기</strong> — 제외 전후 결과를 함께 제시하면 “결론이 제외 때문에 바뀌지 않았다”는 것을 보일 수 있어 심사에서 강력한 방어가 됩니다.</li>
+            </ol>
+            <p>
+                <strong>절대 해서는 안 되는 것</strong>은 CR을 낮추기 위해 응답값을 임의로 수정하는 것입니다.
+                “일관성이 나쁜 응답을 조정했다”는 서술은 데이터 조작으로 읽힙니다. 응답자에게 다시 물어 받은 값만 수정으로 인정됩니다.
+            </p>
+
+            <h2 id="report" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">논문에 CR을 보고하는 형식</h2>
+            <p>심사위원이 확인하는 것은 결국 “검증했는가”와 “어떻게 처리했는가”입니다. 다음 두 가지를 넣으면 대부분의 지적이 사라집니다.</p>
+            <h3 class="text-lg font-bold mt-8 mb-3">① 행렬별 일관성 표</h3>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">행렬</th><th>n</th><th>λ<sub>max</sub></th><th>CI</th><th>RI</th><th>CR</th><th>판정</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left">평가기준</td><td>4</td><td>4.264</td><td>0.088</td><td>0.90</td><td>0.098</td><td>통과</td></tr>
+                    <tr><td class="text-left">대안 – C1</td><td>3</td><td>3.009</td><td>0.005</td><td>0.58</td><td>0.008</td><td>통과</td></tr>
+                    <tr><td class="text-left">대안 – C2</td><td>3</td><td>3.018</td><td>0.009</td><td>0.58</td><td>0.016</td><td>통과</td></tr>
+                    <tr><td class="text-left">대안 – C3</td><td>3</td><td>3.000</td><td>0.000</td><td>0.58</td><td>0.000</td><td>통과</td></tr>
+                </tbody>
+            </table>
+            <h3 class="text-lg font-bold mt-8 mb-3">② 방법 문단 예시</h3>
+            <p class="bg-gray-50 border border-gray-200 rounded-lg p-5 text-sm text-gray-700 leading-relaxed">
+                쌍대비교는 Saaty의 9점 척도로 수행하였으며, 가중치는 주 고유벡터법으로 산출하였다.
+                일관성은 일관성 지수(CI)를 Saaty(1980)의 난수지수(RI)로 나눈 일관성 비율(CR)로 검토하였고,
+                CR이 0.1을 초과한 응답 3건에 대해서는 모순이 큰 문항을 특정하여 재설문을 요청, 2건을 회수하였다.
+                회수되지 않은 1건은 분석에서 제외하였다. 최종 분석에 포함된 응답의 CR은 평균 0.052(최대 0.098)이었다.
+            </p>
+            <p class="text-sm text-gray-600">
+                이 문단이 갖춘 것은 ① 사용한 척도 ② 가중치 산출법 ③ CR 공식과 RI 출처 ④ 기준값 ⑤ 초과 응답 처리 절차 ⑥ 최종 CR 통계입니다.
+                여기에 재설문 문항 예시와 응답률(예: “초과 3건 중 2건 회수”)을 덧붙이면 더 이상 물을 것이 없습니다.
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">심사에서 자주 나오는 지적과 대응</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>“CR 기준이 왜 0.1인가”</strong> → Saaty의 경험칙이며 국내 선행연구 다수가 사용함을 인용. 예타처럼 별도 기준이 있으면 그 지침을 명시.</li>
+                <li><strong>“CR 초과 응답을 임의로 버린 것 아닌가”</strong> → 사전에 정한 기준과 절차(재설문 우선 → 미회수 시 제외)를 밝히고, 제외 전후 민감도 분석을 부록에.</li>
+                <li><strong>“응답자 수가 적은데 CR 평균만 제시”</strong> → 응답자별 CR 분포(평균·최대·표준편차)와 히스토그램을 추가.</li>
+                <li><strong>“그룹 결과의 CR은 무엇인가”</strong> → 개별 응답의 CR을 통과시킨 뒤 기하평균으로 종합했음을 밝히고, 종합 행렬의 CR도 함께 제시.</li>
+                <li><strong>“CR이 0에 가까운데 조작 아닌가”</strong> → 응답 시간·문항 수·설문 방식(대면/온라인)을 근거로 제시. CR 0 자체는 문제가 아니며 분포가 비정상적으로 몰릴 때만 의심받습니다.</li>
+            </ul>
+
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-10 text-center">
+                <p class="font-bold text-gray-900 mb-2">CR 초과 응답, 응답 단계에서 걸러내세요</p>
+                <p class="text-sm text-gray-600 mb-5">AHP 마스터는 응답 중 CR을 실시간 계산해 경고하고, 모순이 큰 문항으로 되돌려 보냅니다. 분석 단계에서 버릴 응답을 미리 줄일 수 있습니다.</p>
+                <a href="https://app.ahpmaster.com/" target="_blank" rel="noopener" class="inline-block bg-[#2563EB] text-white px-7 py-3.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/40">
+                    AHP 설문 무료로 만들어 보기 →
+                </a>
+            </div>
+
+            <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">자주 묻는 질문</h2>
+            <div class="space-y-3 mb-6">
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">CR이 0.1을 넘으면 그 응답은 반드시 버려야 하나요?</summary>
+                    <p class="mt-3 text-sm">버리는 것이 유일한 답은 아닙니다. 먼저 모순이 큰 문항을 찾아 응답자에게 그 부분만 다시 묻는 재설문이 원칙입니다. 재설문이 불가능하면 해당 응답자의 그 행렬만 분석에서 제외하고, 제외 기준과 건수를 논문에 명시해야 합니다. 응답을 임의로 수정해 CR을 낮추는 것은 데이터 조작이므로 해서는 안 됩니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">평가 항목이 많을수록 CR이 높아지나요?</summary>
+                    <p class="mt-3 text-sm">그렇습니다. 비교 대상이 늘어나면 사람이 전체 관계를 동시에 일관되게 유지하기 어려워져 CR이 상승합니다. 같은 계층의 항목이 7개를 넘으면 CR이 급격히 나빠지는 경향이 있으므로, 항목이 많다면 계층을 한 단계 더 나누어 각 행렬의 크기를 줄이는 것이 가장 효과적인 해법입니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">일관성이 완전히 0인 응답이 오히려 의심스러운 이유는 무엇인가요?</summary>
+                    <p class="mt-3 text-sm">CR이 정확히 0이거나 지나치게 작으면 응답자가 실제로 판단하지 않고 첫 문항의 비율을 기계적으로 반복했을 가능성이 있습니다. 실제 전문가 판단에는 어느 정도의 흔들림이 정상적으로 존재합니다. 그래서 CR 분포가 0 근처에 비정상적으로 몰려 있는지 함께 확인하는 것이 좋습니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">RI(난수지수) 표는 어디서 가져와야 하나요?</summary>
+                    <p class="mt-3 text-sm">Saaty(1980)의 원표를 인용하는 것이 가장 일반적입니다(n=1~10: 0, 0, 0.58, 0.90, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49). 이후 시뮬레이션으로 RI를 다시 산출한 연구(Golden &amp; Wang 1989 등)도 있으므로, 사용한 표의 출처를 각주로 밝히면 심사에서 문제되지 않습니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">응답자별 CR과 전체 CR 중 무엇을 보고해야 하나요?</summary>
+                    <p class="mt-3 text-sm">둘 다 보고하는 것이 안전합니다. 응답자별 CR의 평균·최댓값·표준편차를 제시하고, 각 행렬(평가기준, 대안 비교)별 λ<sub>max</sub>·CI·RI·CR 표를 함께 넣으세요. 평균만 보고하면 특정 행렬 하나가 붕괴한 사실이 가려질 수 있습니다.</p>
+                </details>
+            </div>
+
+            <h2 class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">이어서 읽으면 좋은 가이드</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <a href="./ahp-online-survey-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 쌍대비교 온라인 설문지 생성 및 무료 배포 가이드 →</span>
+                </a>
+                <a href="./ahp-analysis-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 분석 방법: 단계별 가이드 (예시 포함) →</span>
+                </a>
+                <a href="./fuzzy-ahp-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">퍼지(Fuzzy) AHP란? 일반 AHP와의 차이 →</span>
+                </a>
+                <a href="./ahp-yeta-kdi-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">KDI 예비타당성조사 AHP 종합평가 가이드 →</span>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500">
+                홈에서 서비스 전체 보기 — <a href="/" class="text-indigo-600 underline">AHP 분석 프로그램 AHP 마스터</a>
+            </p>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center">
+        <p class="mb-2 font-bold text-gray-300">AHP Master</p>
+        <p class="text-sm">Copyright © 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

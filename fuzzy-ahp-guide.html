@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔍 검색엔진 최적화(SEO) 필수 메타 태그 -->
+    <title>퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례 - AHP 마스터</title>
+    <meta name="description" content="퍼지 AHP(Fuzzy AHP)의 원리와 계산 절차를 삼각 퍼지수 예시로 설명합니다. 일반 AHP와의 차이, Buckley 기하평균법과 Chang 확장분석, 결과 해석법, 논문 심사에서 지적받는 포인트까지 정리했습니다.">
+    <meta name="keywords" content="퍼지 AHP, Fuzzy AHP, 삼각 퍼지수, Triangular Fuzzy Number, 퍼지 계층화분석, Buckley 기하평균법, Chang 확장분석, 퍼지 AHP 예시, AHP 논문, 퍼지 AHP 프로그램">
+    <meta name="author" content="AHP Master">
+    <meta name="robots" content="index,follow">
+
+    <!-- 오픈 그래프 -->
+    <meta property="og:title" content="퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례 - AHP 마스터">
+    <meta property="og:description" content="판단의 모호함을 삼각 퍼지수로 담아내는 퍼지 AHP. 계산 절차를 실제 숫자로 따라가고, 일반 AHP와의 차이를 표로 비교합니다.">
+    <meta property="og:image" content="https://www.ahpmaster.com/og_image.png">
+    <meta property="og:url" content="https://www.ahpmaster.com/fuzzy-ahp-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AHP 마스터">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례">
+    <meta name="twitter:description" content="판단의 모호함을 삼각 퍼지수로 담아내는 퍼지 AHP. 계산 절차를 실제 숫자로 따라갑니다.">
+    <meta name="twitter:image" content="https://www.ahpmaster.com/og_image.png">
+    <link rel="canonical" href="https://www.ahpmaster.com/fuzzy-ahp-guide.html" />
+
+    <meta name="naver-site-verification" content="779d0a996ea692774e4c66121ade70f7e36db465" />
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+    <link rel="alternate" type="application/rss+xml" title="AHP 마스터 RSS" href="https://www.ahpmaster.com/rss.xml">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .guide-body h2, .guide-body h3 { scroll-margin-top: 90px; }
+        .guide-body p { margin-bottom: 1rem; line-height: 1.85; color: #374151; }
+        .guide-body li { line-height: 1.8; color: #374151; }
+        .guide-body table { margin: 1.5rem 0; }
+        .guide-body th, .guide-body td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; }
+        .guide-body thead th { background: #f9fafb; font-weight: 700; color: #111827; }
+        .guide-body code { background: #f3f4f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+        .guide-body details summary { cursor: pointer; }
+    </style>
+
+    <!-- 📄 구조화 데이터: Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례",
+      "description": "퍼지 AHP의 원리와 계산 절차를 삼각 퍼지수 예시로 설명합니다. 일반 AHP와의 차이, Buckley 기하평균법과 Chang 확장분석, 결과 해석법, 논문 심사 지적 포인트까지 정리했습니다.",
+      "image": "https://www.ahpmaster.com/og_image.png",
+      "author": { "@type": "Organization", "name": "AHP Master" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AHP Master",
+        "logo": { "@type": "ImageObject", "url": "https://www.ahpmaster.com/ahp_master_logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ko",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.ahpmaster.com/fuzzy-ahp-guide.html" }
+    }
+    </script>
+
+    <!-- 📄 구조화 데이터: FAQPage -->
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퍼지 AHP와 일반 AHP의 가장 큰 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판단을 하나의 숫자로 확정하지 않고 (하한, 중앙값, 상한) 세 숫자로 표현한다는 점입니다. 일반 AHP는 “가격이 성능보다 3배 중요”처럼 1~9 정수로 답을 강제하지만, 퍼지 AHP는 “3배쯤인데 2배에서 4배 사이”처럼 판단의 폭을 함께 담습니다. 가중치는 하나의 값이 아니라 구간으로 나오고, 의견이 갈리는 항목일수록 구간이 넓게 나타납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퍼지 AHP는 언제 쓰는 것이 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전문가 수가 적고 정성 판단 비중이 큰 문제에 적합합니다. 신기술 입지 선정, 공급업체 평가, R&D 과제 우선순위, 정책 대안 비교처럼 명확한 수치가 없는 영역입니다. 반대로 B/C 비율처럼 정량 지표가 이미 확정되어 있고 표준 지침을 따라야 하는 예비타당성조사에서는 일반 AHP가 표준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퍼지 AHP에서도 일관성 검증을 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해야 합니다. 가장 흔한 방법은 삼각 퍼지수의 중앙값(m)만 모아 크리스프 행렬을 만든 뒤 일반 AHP와 똑같이 CR을 계산하는 것입니다. 이때 CR이 0.1을 넘으면 퍼지 계산 이전에 응답 자체가 모순이라는 뜻이므로 재설문이나 보정이 필요합니다. 자세한 절차는 CR 가이드를 참고하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "삼각 퍼지수의 폭(l과 u)은 어떻게 정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미리 정해진 표준은 없습니다. 가장 널리 쓰이는 방식은 9점 척도의 각 점수에 ±1 폭을 주는 것입니다(3 → (2,3,4), 5 → (4,5,6)). 이렇게 하면 폭이 일정해 응답자 간 비교가 가능하고, 폭을 임의로 넓히거나 좁혀 결론을 조정했다는 의심을 피할 수 있습니다. 연구에서 폭을 달리했다면 그 근거를 각주로 밝혀야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chang의 확장분석법과 Buckley의 기하평균법 중 무엇이 나은가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chang(1996)의 확장분석법은 구현이 간단해 가장 많이 인용되지만, 가중치가 0이 되는 경우가 생기고 순위 해석에 이론적 문제가 있다는 비판(Wang & Elhag 2006, Zhü 2014 등)이 있습니다. Buckley(1985)의 기하평균법은 퍼지 가중치를 직접 구하고 크리스프 AHP와 자연스럽게 연결되므로 방어가 쉽습니다. 심사에서 공격받고 싶지 않다면 기하평균법을 쓰고, Chang을 쓸 경우 한계를 명시하는 편이 좋습니다."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="text-gray-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- 내비게이션 바 -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="flex items-center gap-2 py-1">
+                    <img src="ahp_master_logo_compact.svg" alt="AHP Master" class="h-10 sm:h-11 w-auto object-contain" />
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="https://morison.tistory.com/" target="_blank" rel="noopener" class="bg-[#2563EB] text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition shadow-md hover:shadow-blue-400/25 text-sm">
+                        Blog
+                    </a>
+                    <a href="https://www.youtube.com/@jsh214qqqqqq" target="_blank" rel="noopener" class="bg-[#FF0000] text-white p-2.5 rounded-full font-semibold hover:bg-red-700 transition shadow-md hover:shadow-red-400/25 flex items-center justify-center" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 flex-grow">
+        <article class="max-w-3xl mx-auto">
+
+            <nav class="text-sm text-gray-400 mb-6" aria-label="breadcrumb">
+                <a href="/" class="hover:text-indigo-600">홈</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-600">AHP 가이드</span>
+            </nav>
+
+            <p class="text-sm font-bold text-indigo-600 mb-3">AHP 가이드 · 심화</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold leading-snug mb-5">
+                퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                “A가 B보다 3배 중요하다”는 말은 사실 정확한 문장이 아닙니다. 2.4배일 수도, 3.6배일 수도 있죠.
+                퍼지 AHP는 이 <strong>애매함 자체를 계산에 넣는</strong> 방법입니다. 삼각 퍼지수가 무엇이고, 실제로 어떻게 계산되는지 숫자로 확인해 보겠습니다.
+            </p>
+            <p class="text-sm text-gray-400 mb-10">작성 AHP Master · 2026년 12월 8일 · 읽는 시간 약 11분</p>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-12">
+                <p class="font-bold mb-3 text-gray-900">이 글의 순서</p>
+                <ol class="list-decimal list-inside space-y-1 text-sm text-gray-600">
+                    <li><a href="#why" class="hover:text-indigo-600">일반 AHP의 한계에서 출발한 방법</a></li>
+                    <li><a href="#tfn" class="hover:text-indigo-600">삼각 퍼지수(TFN)란</a></li>
+                    <li><a href="#diff" class="hover:text-indigo-600">일반 AHP vs 퍼지 AHP</a></li>
+                    <li><a href="#calc" class="hover:text-indigo-600">계산 절차와 예시</a></li>
+                    <li><a href="#read" class="hover:text-indigo-600">결과를 읽는 법</a></li>
+                    <li><a href="#cases" class="hover:text-indigo-600">활용 사례</a></li>
+                    <li><a href="#review" class="hover:text-indigo-600">논문 심사에서 지적받는 지점</a></li>
+                    <li><a href="#faq" class="hover:text-indigo-600">자주 묻는 질문</a></li>
+                </ol>
+            </div>
+
+            <div class="guide-body">
+
+            <h2 id="why" class="text-2xl font-bold mt-10 mb-4 pl-3 border-l-4 border-blue-600">일반 AHP의 한계에서 출발한 방법</h2>
+            <p>
+                일반(크리스프) AHP의 쌍대비교는 1, 3, 5, 7, 9 중 하나로 답을 확정합니다. 그런데 전문가의 머릿속에는
+                “3보다는 큰데 4까지는 아닌 것 같다” 같은 상태가 훨씬 흔합니다. 응답자는 결국 3이나 4 중 하나를 찍게 되고,
+                그 선택은 데이터에 <strong>임의성</strong>으로 남습니다.
+            </p>
+            <p>
+                퍼지 집합 이론은 이 문제를 “소속 정도”로 해결합니다. 어떤 값이 “중요하다”는 범주에 얼마나 속하는지를 0~1 사이로 표현하고,
+                이를 AHP의 쌍대비교에 적용한 것이 퍼지 AHP입니다. 최초의 퍼지 AHP는 van Laarhoven &amp; Pedrycz(1983)가 삼각 퍼지수를
+                도입해 제안했고, 이후 Buckley(1985)의 기하평균법, Chang(1996)의 확장분석법이 널리 퍼졌습니다.
+            </p>
+
+            <h2 id="tfn" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">삼각 퍼지수(TFN)란</h2>
+            <p>
+                삼각 퍼지수는 <code>M = (l, m, u)</code> 세 숫자로 표현합니다. <code>l</code>은 하한, <code>m</code>은 가장 그럴듯한 값(중앙값),
+                <code>u</code>는 상한입니다. “3배쯤 중요한데 2배에서 4배 사이”라면 <code>(2, 3, 4)</code>가 됩니다.
+                <code>u − l</code>이 클수록 판단이 불확실하다는 뜻입니다.
+            </p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">9점 척도</th><th class="text-left">언어 표현</th><th class="text-left">삼각 퍼지수</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>동등</td><td>(1, 1, 1)</td></tr>
+                    <tr><td>2</td><td>동등~약간</td><td>(1, 2, 3)</td></tr>
+                    <tr><td>3</td><td>약간 중요</td><td>(2, 3, 4)</td></tr>
+                    <tr><td>5</td><td>상당히 중요</td><td>(4, 5, 6)</td></tr>
+                    <tr><td>7</td><td>매우 강하게 중요</td><td>(6, 7, 8)</td></tr>
+                    <tr><td>9</td><td>절대적으로 중요</td><td>(8, 9, 10)</td></tr>
+                    <tr><td>1/3</td><td>반대 방향 약간</td><td>(1/4, 1/3, 1/2)</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">
+                각 점수에 ±1의 폭을 주는 이 방식이 가장 흔합니다. 변형으로 (1,1,2)·(1,2,3)·…·(8,9,9)처럼 한쪽만 넓히는 방식,
+                응답자별 확신도를 폭에 반영하는 방식도 있습니다. 어느 쪽이든 <strong>폭을 정한 규칙과 근거를 논문에 밝히는 것</strong>이 핵심입니다.
+            </p>
+            <p>삼각 퍼지수의 연산은 다음과 같습니다.</p>
+            <ul class="list-disc pl-6 mb-4 space-y-1 font-mono text-sm text-gray-700">
+                <li>(l₁, m₁, u₁) ⊗ (l₂, m₂, u₂) = (l₁l₂, m₁m₂, u₁u₂)</li>
+                <li>(l₁, m₁, u₁)⁻¹ = (1/u₁, 1/m₁, 1/l₁)</li>
+                <li>(l₁, m₁, u₁) ⊕ (l₂, m₂, u₂) = (l₁+l₂, m₁+m₂, u₁+u₂)</li>
+            </ul>
+
+            <h2 id="diff" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">일반 AHP vs 퍼지 AHP</h2>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">구분</th><th class="text-left">일반(크리스프) AHP</th><th class="text-left">퍼지 AHP</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-semibold">응답 형태</td><td>1~9 정수 하나</td><td>삼각 퍼지수 (l, m, u)</td></tr>
+                    <tr><td class="font-semibold">가중치 결과</td><td>점 추정치 (예: 0.637)</td><td>구간 (예: 0.431 ~ 0.919)</td></tr>
+                    <tr><td class="font-semibold">불확실성 표현</td><td>불가능</td><td>구간 폭으로 표현</td></tr>
+                    <tr><td class="font-semibold">계산 부담</td><td>고유벡터 1회</td><td>퍼지 연산 + 비유사도 비교 또는 디퍼지화</td></tr>
+                    <tr><td class="font-semibold">일관성 검증</td><td>CR로 직접 검증</td><td>중앙값 행렬로 CR 검증(관행)</td></tr>
+                    <tr><td class="font-semibold">논문 수용도</td><td>표준. 예타·정책평가의 기본</td><td>높음. 정성 평가 비중이 큰 주제에서 선호</td></tr>
+                    <tr><td class="font-semibold">적합한 상황</td><td>정량 지표 중심, 지침 준수 필요</td><td>전문가 소수, 판단 모호성 큼, 신기술·신사업</td></tr>
+                </tbody>
+            </table>
+
+            <h2 id="calc" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">계산 절차와 예시</h2>
+            <p>
+                Buckley(1985)의 기하평균법으로 평가기준 3개의 가중치를 구해 보겠습니다. 응답은 “기준1이 기준2보다 3배(2,3,4),
+                기준1이 기준3보다 5배(4,5,6), 기준2가 기준3보다 3배(2,3,4)”입니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">기준</th><th>기준1</th><th>기준2</th><th>기준3</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">기준1</td><td>(1, 1, 1)</td><td>(2, 3, 4)</td><td>(4, 5, 6)</td></tr>
+                    <tr><td class="text-left font-semibold">기준2</td><td>(1/4, 1/3, 1/2)</td><td>(1, 1, 1)</td><td>(2, 3, 4)</td></tr>
+                    <tr><td class="text-left font-semibold">기준3</td><td>(1/6, 1/5, 1/4)</td><td>(1/4, 1/3, 1/2)</td><td>(1, 1, 1)</td></tr>
+                </tbody>
+            </table>
+            <h3 class="text-lg font-bold mt-8 mb-3">① 행별 퍼지 기하평균</h3>
+            <p class="text-sm text-gray-600">
+                각 행의 원소를 모두 곱한 뒤 1/n 제곱합니다(n=3).<br>
+                기준1: (1×2×4)<sup>1/3</sup> = 2.0000, (1×3×5)<sup>1/3</sup> = 2.4662, (1×4×6)<sup>1/3</sup> = 2.8845 → <strong>(2.0000, 2.4662, 2.8845)</strong><br>
+                기준2: → <strong>(0.7937, 1.0000, 1.2599)</strong> &nbsp;·&nbsp; 기준3: → <strong>(0.3467, 0.4055, 0.5000)</strong>
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">② 합으로 나누어 정규화</h3>
+            <p class="text-sm text-gray-600">
+                세 행을 더하면 (3.1404, 3.8717, 4.6444). 역수를 취해 곱하면 퍼지 가중치가 됩니다.
+                하한은 상한의 합(4.6444)으로, 상한은 하한의 합(3.1404)으로 나누는 점이 중요합니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">기준</th><th>퍼지 가중치 (l, m, u)</th><th>중앙값 m</th><th>디퍼지화 값</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">기준1</td><td>(0.4306, 0.6370, 0.9185)</td><td>0.6370</td><td class="font-bold text-indigo-600">0.6331</td></tr>
+                    <tr><td class="text-left font-semibold">기준2</td><td>(0.1709, 0.2583, 0.4012)</td><td>0.2583</td><td class="font-bold">0.2608</td></tr>
+                    <tr><td class="text-left font-semibold">기준3</td><td>(0.0746, 0.1047, 0.1592)</td><td>0.1047</td><td class="font-bold">0.1061</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">
+                디퍼지화는 등급평균법 (l + 4m + u)/6 을 쓴 뒤 합이 1이 되도록 다시 정규화한 값입니다.
+                무게중심법 (l + m + u)/3 을 쓰면 0.6295 · 0.2632 · 0.1073으로 거의 같게 나옵니다.
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">③ 크리스프 AHP와 비교</h3>
+            <p>
+                같은 응답의 중앙값만 모아 크리스프 AHP를 돌리면 0.6370 · 0.2583 · 0.1047 (CR 0.033)이 나옵니다.
+                즉 <strong>퍼지 가중치의 중앙값은 크리스프 결과와 정확히 일치</strong>하고, 퍼지 AHP는 여기에 “이 판단이 흔들릴 수 있는 범위”를
+                덧붙인 것이라고 이해하면 됩니다. 퍼지 AHP가 더 “정확한” 값이 나오는 것이 아니라, <strong>불확실성을 함께 보고하는</strong> 방법입니다.
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">④ Chang 확장분석법을 쓴다면</h3>
+            <p>
+                Chang(1996)은 행별 합(퍼지 결합치 <code>S<sub>i</sub></code>)을 구한 뒤, 두 퍼지수의 크기 비교
+                <code>V(S<sub>i</sub> ≥ S<sub>j</sub>)</code>를 계산해 그 최솟값을 가중치로 씁니다.
+                구현이 간단해 인용이 많지만, 최솟값을 취하는 과정에서 가중치가 0이 되는 경우가 생기고 순위 해석에 이론적 결함이 있다는
+                비판(Wang &amp; Elhag 2006, Zhü 2014)이 있습니다. 제출 직전이라면 두 방법의 결과를 함께 돌려보고
+                순위가 뒤집히지 않는지 확인해 두는 것이 안전합니다.
+            </p>
+
+            <h2 id="read" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">결과를 읽는 법</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>구간이 겹치면 “차이가 유의하지 않다”고 씁니다.</strong> 위 예시에서 기준2 (0.171~0.401)와 기준3 (0.075~0.159)는 겹치지 않으므로 순위를 단정할 수 있습니다. 반대로 두 항목의 구간이 크게 겹친다면 “둘 다 중요하나 순위는 확정적이지 않다”는 서술이 정직합니다.</li>
+                <li><strong>폭이 넓은 항목 = 합의가 어려운 항목.</strong> (0.43~0.92)처럼 폭이 넓은 기준은 응답자 간 이견이 크다는 신호입니다. 이 항목은 재설문이나 추가 인터뷰 대상으로 삼을 수 있습니다.</li>
+                <li><strong>중앙값 기준 순위와 디퍼지화 기준 순위를 함께 제시하세요.</strong> 두 순위가 같으면 결론이 방법 선택에 좌우되지 않았다는 뜻이고, 심사에서 “결과가 조작된 것 아니냐”는 질문을 미리 막습니다.</li>
+                <li><strong>디퍼지화 방법을 반드시 명시합니다.</strong> 등급평균법, 무게중심법, α-cut 기반 등 방법마다 소수점 셋째 자리에서 차이가 납니다. “임의로 골랐다”는 인상을 주지 않도록 식과 참고문헌을 남기세요.</li>
+            </ul>
+
+            <h2 id="cases" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">활용 사례</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>입지 선정</strong> — 신재생에너지 단지, 물류센터, 공공시설 후보지 비교. “주민 수용성”처럼 수치화가 어려운 기준이 들어가면 퍼지 AHP가 자연스럽습니다.</li>
+                <li><strong>공급업체·협력사 평가</strong> — 품질·납기·가격·기술지원·ESG를 함께 볼 때, 납기 지연 리스크처럼 판단이 흔들리는 항목을 구간으로 담습니다.</li>
+                <li><strong>R&amp;D 과제 우선순위</strong> — 성공 가능성 자체가 불확실한 과제를 비교할 때, 전문가 판단의 폭을 그대로 결과에 반영할 수 있습니다.</li>
+                <li><strong>정책 대안 비교</strong> — 이해관계자별로 판단이 크게 갈리는 사안에서, 이견이 큰 기준을 폭으로 드러내 협의 지점을 찾는 데 씁니다.</li>
+                <li><strong>학위논문</strong> — 정성적 전문가 조사에 방법론적 엄밀성을 더하려는 목적으로 가장 많이 선택됩니다. 국내 AHP 논문에서 퍼지 AHP 비중이 꾸준히 늘고 있습니다.</li>
+            </ul>
+            <p class="text-sm text-gray-500 bg-gray-50 border-l-4 border-gray-300 p-4 rounded">
+                반대로 KDI 예비타당성조사의 종합평가처럼 <strong>지침이 정한 크리스프 AHP 절차</strong>를 따라야 하는 경우에는 퍼지 AHP를 쓰면 안 됩니다.
+                제도 평가는 방법을 바꾸는 순간 결과의 비교가능성이 사라집니다.
+            </p>
+
+            <h2 id="review" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">논문 심사에서 지적받는 지점</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>“퍼지수 폭의 근거가 무엇인가”</strong> — ±1 규칙을 썼다면 그 규칙과 선행연구를 인용하세요. 응답자별로 폭을 달리했다면 그 이유를 밝혀야 합니다.</li>
+                <li><strong>“일관성 검증은 했는가”</strong> — 퍼지 행렬만 제시하고 CR을 빠뜨리는 경우가 가장 흔합니다. 중앙값 행렬의 CR 표를 반드시 넣으세요.</li>
+                <li><strong>“디퍼지화 방법의 선택 근거”</strong> — 방법을 병기하고 순위가 동일함을 보이면 방어가 쉽습니다.</li>
+                <li><strong>“퍼지 AHP가 크리스프 AHP보다 나은 이유”</strong> — “더 정확하다”가 아니라 “불확실성을 명시적으로 다룰 수 있다”로 서술해야 합니다. 결과값 자체는 거의 같습니다.</li>
+                <li><strong>“Chang 방법의 이론적 문제”</strong> — 확장분석법을 쓴 경우 지적될 수 있습니다. 기하평균법을 주 방법으로 하고 확장분석을 민감도 검토로 병기하는 구성이 안전합니다.</li>
+            </ul>
+
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-10 text-center">
+                <p class="font-bold text-gray-900 mb-2">퍼지 AHP까지 한 번에 계산</p>
+                <p class="text-sm text-gray-600 mb-5">AHP 마스터는 일반 AHP와 퍼지 AHP를 모두 지원합니다. 퍼지수 입력, 가중치 구간 계산, 그래프 출력까지 클릭 몇 번으로 끝납니다.</p>
+                <a href="https://app.ahpmaster.com/" target="_blank" rel="noopener" class="inline-block bg-[#2563EB] text-white px-7 py-3.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/40">
+                    AHP 마스터에서 퍼지 AHP 실행하기 →
+                </a>
+            </div>
+
+            <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">자주 묻는 질문</h2>
+            <div class="space-y-3 mb-6">
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">퍼지 AHP와 일반 AHP의 가장 큰 차이는 무엇인가요?</summary>
+                    <p class="mt-3 text-sm">판단을 하나의 숫자로 확정하지 않고 (하한, 중앙값, 상한) 세 숫자로 표현한다는 점입니다. 일반 AHP는 “가격이 성능보다 3배 중요”처럼 1~9 정수로 답을 강제하지만, 퍼지 AHP는 “3배쯤인데 2배에서 4배 사이”처럼 판단의 폭을 함께 담습니다. 가중치는 하나의 값이 아니라 구간으로 나오고, 의견이 갈리는 항목일수록 구간이 넓게 나타납니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">퍼지 AHP는 언제 쓰는 것이 좋나요?</summary>
+                    <p class="mt-3 text-sm">전문가 수가 적고 정성 판단 비중이 큰 문제에 적합합니다. 신기술 입지 선정, 공급업체 평가, R&amp;D 과제 우선순위, 정책 대안 비교처럼 명확한 수치가 없는 영역입니다. 반대로 B/C 비율처럼 정량 지표가 이미 확정되어 있고 표준 지침을 따라야 하는 예비타당성조사에서는 일반 AHP가 표준입니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">퍼지 AHP에서도 일관성 검증을 해야 하나요?</summary>
+                    <p class="mt-3 text-sm">해야 합니다. 가장 흔한 방법은 삼각 퍼지수의 중앙값(m)만 모아 크리스프 행렬을 만든 뒤 일반 AHP와 똑같이 CR을 계산하는 것입니다. 이때 CR이 0.1을 넘으면 퍼지 계산 이전에 응답 자체가 모순이라는 뜻이므로 재설문이나 보정이 필요합니다. 자세한 절차는 <a href="./ahp-cr-consistency-guide.html" class="text-indigo-600 underline">CR 가이드</a>를 참고하세요.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">삼각 퍼지수의 폭(l과 u)은 어떻게 정하나요?</summary>
+                    <p class="mt-3 text-sm">미리 정해진 표준은 없습니다. 가장 널리 쓰이는 방식은 9점 척도의 각 점수에 ±1 폭을 주는 것입니다(3 → (2,3,4), 5 → (4,5,6)). 이렇게 하면 폭이 일정해 응답자 간 비교가 가능하고, 폭을 임의로 넓히거나 좁혀 결론을 조정했다는 의심을 피할 수 있습니다. 연구에서 폭을 달리했다면 그 근거를 각주로 밝혀야 합니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">Chang의 확장분석법과 Buckley의 기하평균법 중 무엇이 나은가요?</summary>
+                    <p class="mt-3 text-sm">Chang(1996)의 확장분석법은 구현이 간단해 가장 많이 인용되지만, 가중치가 0이 되는 경우가 생기고 순위 해석에 이론적 문제가 있다는 비판(Wang &amp; Elhag 2006, Zhü 2014 등)이 있습니다. Buckley(1985)의 기하평균법은 퍼지 가중치를 직접 구하고 크리스프 AHP와 자연스럽게 연결되므로 방어가 쉽습니다. 심사에서 공격받고 싶지 않다면 기하평균법을 쓰고, Chang을 쓸 경우 한계를 명시하는 편이 좋습니다.</p>
+                </details>
+            </div>
+
+            <h2 class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">이어서 읽으면 좋은 가이드</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <a href="./ahp-online-survey-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 쌍대비교 온라인 설문지 생성 및 무료 배포 가이드 →</span>
+                </a>
+                <a href="./ahp-analysis-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 분석 방법: 단계별 가이드 (예시 포함) →</span>
+                </a>
+                <a href="./ahp-cr-consistency-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁 →</span>
+                </a>
+                <a href="./ahp-yeta-kdi-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">KDI 예비타당성조사 AHP 종합평가 가이드 →</span>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500">
+                홈에서 서비스 전체 보기 — <a href="/" class="text-indigo-600 underline">AHP 분석 프로그램 AHP 마스터</a>
+            </p>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center">
+        <p class="mb-2 font-bold text-gray-300">AHP Master</p>
+        <p class="text-sm">Copyright © 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

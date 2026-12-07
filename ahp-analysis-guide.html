@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔍 검색엔진 최적화(SEO) 필수 메타 태그 -->
+    <title>AHP 분석 방법: 단계별 가이드 (계층 설계·9점 척도·가중치 계산·CR 검증 예시) - AHP 마스터</title>
+    <meta name="description" content="AHP 분석 방법을 5단계로 정리했습니다. 의사결정 계층 설계, 쌍대비교 9점 척도, 고유벡터·기하평균법 가중치 계산, 일관성 비율(CR) 검증까지 실제 숫자 예시로 계산 과정을 그대로 보여드립니다.">
+    <meta name="keywords" content="AHP 분석 방법, AHP 단계별 가이드, 계층화분석법, 쌍대비교 9점 척도, AHP 가중치 계산, 고유벡터, 기하평균법, 일관성 비율, CR 계산, AHP 예시, 의사결정 분석, AHP 프로그램">
+    <meta name="author" content="AHP Master">
+    <meta name="robots" content="index,follow">
+
+    <!-- 오픈 그래프 -->
+    <meta property="og:title" content="AHP 분석 방법: 단계별 가이드 (예시 포함) - AHP 마스터">
+    <meta property="og:description" content="계층 설계부터 9점 척도 쌍대비교, 가중치 계산, CR 0.1 검증까지. 실제 숫자로 따라 하는 AHP 분석 5단계.">
+    <meta property="og:image" content="https://www.ahpmaster.com/og_image.png">
+    <meta property="og:url" content="https://www.ahpmaster.com/ahp-analysis-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AHP 마스터">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AHP 분석 방법: 단계별 가이드 (예시 포함)">
+    <meta name="twitter:description" content="계층 설계부터 9점 척도 쌍대비교, 가중치 계산, CR 0.1 검증까지 실제 숫자로 따라 하는 AHP 분석 5단계.">
+    <meta name="twitter:image" content="https://www.ahpmaster.com/og_image.png">
+    <link rel="canonical" href="https://www.ahpmaster.com/ahp-analysis-guide.html" />
+
+    <!-- 네이버 서치어드바이저 소유권 확인 -->
+    <meta name="naver-site-verification" content="779d0a996ea692774e4c66121ade70f7e36db465" />
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+    <link rel="alternate" type="application/rss+xml" title="AHP 마스터 RSS" href="https://www.ahpmaster.com/rss.xml">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .gradient-text { background: linear-gradient(to right, #1D4ED8, #2563EB); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .guide-body h2 { scroll-margin-top: 90px; }
+        .guide-body h3 { scroll-margin-top: 90px; }
+        .guide-body p { margin-bottom: 1rem; line-height: 1.85; color: #374151; }
+        .guide-body li { line-height: 1.8; color: #374151; }
+        .guide-body table { margin: 1.5rem 0; }
+        .guide-body th, .guide-body td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; }
+        .guide-body thead th { background: #f9fafb; font-weight: 700; color: #111827; }
+        .guide-body code { background: #f3f4f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+        .guide-body details summary { cursor: pointer; }
+    </style>
+
+    <!-- 📄 구조화 데이터: Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "AHP 분석 방법: 단계별 가이드 (계층 설계·9점 척도·가중치 계산·CR 검증 예시)",
+      "description": "AHP 분석 방법을 5단계로 정리했습니다. 의사결정 계층 설계, 쌍대비교 9점 척도, 고유벡터·기하평균법 가중치 계산, 일관성 비율(CR) 검증까지 실제 숫자 예시로 계산 과정을 보여드립니다.",
+      "image": "https://www.ahpmaster.com/og_image.png",
+      "author": { "@type": "Organization", "name": "AHP Master" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AHP Master",
+        "logo": { "@type": "ImageObject", "url": "https://www.ahpmaster.com/ahp_master_logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ko",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.ahpmaster.com/ahp-analysis-guide.html" }
+    }
+    </script>
+
+    <!-- 📄 구조화 데이터: FAQPage -->
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AHP 분석에서 평가 항목은 몇 개가 적당한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 계층 안에서 같은 수준의 항목은 7개 이내, 많아도 9개를 넘기지 않는 것이 좋습니다. 항목이 늘어나면 쌍대비교 문항이 n(n−1)/2로 급격히 늘어 응답 피로가 커지고, 일관성 비율(CR)이 쉽게 무너집니다. 항목이 10개를 넘는다면 상위 기준을 하나 더 두어 2계층으로 나누세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쌍대비교는 9점 척도 대신 다른 척도를 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 5점 척도나 7점 척도로도 분석은 됩니다. 다만 Saaty가 제안한 9점 척도가 심리학의 자극·반응 이론에 근거해 가장 널리 검증되어 있고, 대부분의 AHP 프로그램과 논문이 9점 척도를 기준으로 RI(난수지수) 표를 제시하므로 학술 논문에서는 9점 척도를 그대로 쓰는 편이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고유벡터법과 기하평균법 중 무엇으로 가중치를 구해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일관성이 완전한 행렬에서는 두 방법의 결과가 같습니다. 일관성이 조금 어긋난 실제 데이터에서는 고유벡터법이 Saaty의 표준이고, 행기하평균법(각 행의 기하평균을 정규화)은 계산이 간단해 AHP의 근사법으로 널리 쓰입니다. 논문에는 어떤 방법을 썼는지 명시하고, 프로그램 결과와 손계산이 다를 수 있다는 점을 감안하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AHP 결과의 일관성 비율(CR)은 얼마 이하여야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반적으로 0.1 미만이면 일관성이 있다고 봅니다. 문헌에 따라 n=3은 0.05, n=4는 0.08~0.09를 권고하는 경우도 있고, KDI 예비타당성조사는 별도로 0.15를 기준으로 환류(feedback)를 실시합니다. 자세한 내용은 AHP 일관성 비율(CR) 가이드를 참고하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AHP 분석을 손으로 계산해야 하나요, 프로그램을 써야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설문 문항 수가 n(n−1)/2로 늘어나고 응답자가 여러 명이면 엑셀 손계산은 오류가 나기 쉽습니다. AHP 마스터 같은 도구를 쓰면 쌍대비교 설문 배포, 응답 수집, 가중치·CR 자동 계산, 차트 생성까지 한 번에 처리되고, 계산 과정은 논문에 그대로 인용할 수 있게 남길 수 있습니다."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="text-gray-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- 내비게이션 바 -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="flex items-center gap-2 py-1">
+                    <img src="ahp_master_logo_compact.svg" alt="AHP Master" class="h-10 sm:h-11 w-auto object-contain" />
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="https://morison.tistory.com/" target="_blank" rel="noopener" class="bg-[#2563EB] text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition shadow-md hover:shadow-blue-400/25 text-sm">
+                        Blog
+                    </a>
+                    <a href="https://www.youtube.com/@jsh214qqqqqq" target="_blank" rel="noopener" class="bg-[#FF0000] text-white p-2.5 rounded-full font-semibold hover:bg-red-700 transition shadow-md hover:shadow-red-400/25 flex items-center justify-center" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 flex-grow">
+        <article class="max-w-3xl mx-auto">
+
+            <!-- 브레드크럼 -->
+            <nav class="text-sm text-gray-400 mb-6" aria-label="breadcrumb">
+                <a href="/" class="hover:text-indigo-600">홈</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-600">AHP 가이드</span>
+            </nav>
+
+            <p class="text-sm font-bold text-indigo-600 mb-3">AHP 가이드 · 기초</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold leading-snug mb-5">
+                AHP 분석 방법: 단계별 가이드 <span class="text-gray-400 font-semibold text-2xl">(예시 포함)</span>
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                계층을 어떻게 세우고, 왜 9점 척도인지, 가중치와 일관성 비율이 어떤 순서로 계산되는지 —
+                실제 숫자를 넣어 끝까지 따라가 봅니다. 마지막에는 대안의 종합 순위까지 나옵니다.
+            </p>
+            <p class="text-sm text-gray-400 mb-10">작성 AHP Master · 2026년 12월 8일 · 읽는 시간 약 12분</p>
+
+            <!-- 목차 -->
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-12">
+                <p class="font-bold mb-3 text-gray-900">이 글의 순서</p>
+                <ol class="list-decimal list-inside space-y-1 text-sm text-gray-600">
+                    <li><a href="#step0" class="hover:text-indigo-600">AHP는 무엇을 해결하는 방법인가</a></li>
+                    <li><a href="#step1" class="hover:text-indigo-600">1단계 — 의사결정 계층 설계</a></li>
+                    <li><a href="#step2" class="hover:text-indigo-600">2단계 — 쌍대비교와 9점 척도</a></li>
+                    <li><a href="#step3" class="hover:text-indigo-600">3단계 — 가중치 계산 (계산 예시)</a></li>
+                    <li><a href="#step4" class="hover:text-indigo-600">4단계 — 일관성 검증 (CR)</a></li>
+                    <li><a href="#step5" class="hover:text-indigo-600">5단계 — 종합 순위 산출</a></li>
+                    <li><a href="#checklist" class="hover:text-indigo-600">실무 체크리스트</a></li>
+                    <li><a href="#faq" class="hover:text-indigo-600">자주 묻는 질문</a></li>
+                </ol>
+            </div>
+
+            <div class="guide-body">
+
+            <h2 id="step0" class="text-2xl font-bold mt-10 mb-4 pl-3 border-l-4 border-blue-600">AHP는 무엇을 해결하는 방법인가</h2>
+            <p>
+                AHP(Analytic Hierarchy Process, 계층화분석법)는 1970년대 Thomas L. Saaty가 개발한 다기준 의사결정 기법입니다.
+                정량 지표와 정성 판단을 <strong>하나의 계층 구조 안에 넣고, 쌍대비교로 상대적 중요도를 수치화</strong>한다는 점이 핵심입니다.
+                “B/C 비율은 0.95인데 고용 창출은 2,000명인 사업을 시행해야 하는가” 같은, 척도가 서로 다른 판단을 하나의 점수로 모을 때 씁니다.
+            </p>
+            <p>AHP가 성립하려면 세 가지 원리가 지켜져야 합니다.</p>
+            <ul class="list-disc pl-6 mb-4 space-y-1">
+                <li><strong>계층 구조의 원리</strong> — 목표 → 평가기준 → (세부기준) → 대안의 위계로 문제를 분해합니다.</li>
+                <li><strong>상대적 중요도 설정의 원리</strong> — 절대 점수를 매기지 않고 1:1로 비교해 중요도를 도출합니다.</li>
+                <li><strong>논리적 일관성의 원리</strong> — 판단의 모순을 일관성 비율(CR)로 검증합니다.</li>
+            </ul>
+
+            <h2 id="step1" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">1단계 — 의사결정 계층 설계</h2>
+            <p>
+                계층 설계가 결과의 절반을 결정합니다. 계산이 아무리 정확해도 기준이 중복되거나 빠져 있으면 그 결과는 정책을 설명하지 못합니다.
+                이 글에서는 <strong>노트북 3종(A·B·C) 중 하나를 고른다</strong>는 문제를 예로 삼겠습니다. 평가기준은 <strong>가격, 성능, 휴대성</strong> 세 가지입니다.
+            </p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">계층</th><th class="text-left">구성</th><th class="text-left">설명</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-semibold">1계층 (목표)</td><td>최적 노트북 선정</td><td>의사결정의 최종 목적. 하나만 둡니다.</td></tr>
+                    <tr><td class="font-semibold">2계층 (평가기준)</td><td>가격 · 성능 · 휴대성</td><td>목표를 판단하는 기준. 여기서 가중치가 나옵니다.</td></tr>
+                    <tr><td class="font-semibold">3계층 (대안)</td><td>A · B · C</td><td>기준별로 대안을 쌍대비교해 평점을 냅니다.</td></tr>
+                </tbody>
+            </table>
+            <h3 class="text-lg font-bold mt-8 mb-3">계층 설계에서 자주 하는 실수</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>항목을 너무 많이 넣는 것.</strong> 같은 계층의 항목은 7개 이내, 최대 9개를 넘기지 않는 것이 좋습니다. 항목이 늘면 비교 문항이 n(n−1)/2로 급증하고 CR이 무너집니다. 10개를 넘는다면 상위 기준을 하나 더 두어 2계층으로 나누세요.</li>
+                <li><strong>기준 간 중복.</strong> “가격”과 “유지비”처럼 개념이 겹치면 같은 판단이 두 번 반영되어 가중치가 왜곡됩니다. 상호 독립적(mutually exclusive)으로 설계합니다.</li>
+                <li><strong>대안을 계층 위쪽에 두는 것.</strong> 대안은 항상 최하위 계층입니다. 대안을 기준처럼 쌍대비교하면 해석이 불가능해집니다.</li>
+                <li><strong>“기타” 항목 남용.</strong> “기타”는 가중치를 해석할 수 없으므로, 정 필요하면 별도 사업특수 항목으로 분리해 명시합니다.</li>
+            </ul>
+            <p class="text-sm text-gray-500 bg-gray-50 border-l-4 border-gray-300 p-4 rounded">
+                설문으로 AHP를 돌린다면 이 단계에서 응답자에게 <strong>기준의 정의</strong>를 먼저 보여주세요. “성능”이 CPU 점수인지, 배터리 시간을 포함하는지에 따라 응답이 완전히 달라집니다.
+            </p>
+
+            <h2 id="step2" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">2단계 — 쌍대비교와 9점 척도</h2>
+            <p>
+                같은 계층의 항목을 두 개씩 짝지어 “어느 쪽이 얼마나 더 중요한가”를 묻습니다. Saaty의 9점 척도는
+                심리학의 자극·반응 이론에서 나온 것으로, 인간이 동시에 구분할 수 있는 강도가 7±2 수준이라는 점에 근거합니다.
+            </p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr><th class="text-left">척도</th><th class="text-left">의미</th><th class="text-left">예 (가격 vs 성능)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>동등하게 중요</td><td>가격과 성능을 같은 무게로 본다</td></tr>
+                    <tr><td>3</td><td>약간 더 중요</td><td>가격이 성능보다 조금 더 중요</td></tr>
+                    <tr><td>5</td><td>상당히 더 중요</td><td>가격이 성능보다 확실히 중요</td></tr>
+                    <tr><td>7</td><td>매우 강하게 중요</td><td>가격이 성능보다 압도적으로 중요</td></tr>
+                    <tr><td>9</td><td>절대적으로 중요</td><td>가격이 결정적, 성능은 거의 무의미</td></tr>
+                    <tr><td>2·4·6·8</td><td>중간값</td><td>3과 5 사이처럼 판단이 애매할 때</td></tr>
+                </tbody>
+            </table>
+            <p>
+                비교 결과는 행렬 <code>A = (a<sub>ij</sub>)</code>로 정리합니다. <code>a<sub>ij</sub> = 1/a<sub>ji</sub></code>,
+                대각원소는 모두 1인 <strong>역수행렬</strong>이 됩니다. 문항 수는 <strong>n(n−1)/2</strong>입니다 — 기준 3개면 3문항, 5개면 10문항, 7개면 21문항.
+            </p>
+
+            <h2 id="step3" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">3단계 — 가중치 계산</h2>
+            <p>
+                아래는 응답자가 매긴 평가기준의 쌍대비교 행렬입니다. (가격이 성능보다 2배, 성능이 휴대성보다 2배, 가격이 휴대성보다 3배 중요하다고 응답한 경우)
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">기준</th><th>가격</th><th>성능</th><th>휴대성</th><th>행 기하평균</th><th>정규화 가중치</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">가격</td><td>1</td><td>2</td><td>3</td><td>1.8171</td><td class="font-bold text-indigo-600">0.5396</td></tr>
+                    <tr><td class="text-left font-semibold">성능</td><td>1/2</td><td>1</td><td>2</td><td>1.0000</td><td class="font-bold text-indigo-600">0.2970</td></tr>
+                    <tr><td class="text-left font-semibold">휴대성</td><td>1/3</td><td>1/2</td><td>1</td><td>0.5503</td><td class="font-bold text-indigo-600">0.1634</td></tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600">
+                행 기하평균 = (1×2×3)<sup>1/3</sup> = 1.8171, (1/2×1×2)<sup>1/3</sup> = 1.0000, (1/3×1/2×1)<sup>1/3</sup> = 0.5503.
+                합 3.3674로 나누면 0.5396 · 0.2970 · 0.1634가 됩니다.
+            </p>
+            <h3 class="text-lg font-bold mt-8 mb-3">세 가지 계산법</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>고유벡터법(EM)</strong> — 주 고유벡터를 가중치로 씁니다. Saaty의 표준이며, 일관성이 어긋난 행렬에서도 안정적입니다(위 예시의 고유벡터도 0.5396 · 0.2970 · 0.1634로 동일).</li>
+                <li><strong>행 기하평균법</strong> — 각 행의 기하평균을 정규화합니다. 위처럼 손으로 검산할 수 있어 교육·검증용으로 좋습니다.</li>
+                <li><strong>산술평균법</strong> — 각 열을 정규화해 행 평균을 냅니다. 가장 단순하지만 오차가 커서 최종값보다는 검산용으로 씁니다.</li>
+            </ul>
+            <p>
+                대안 A·B·C도 기준마다 같은 방식으로 비교합니다. 이 예시에서 각 기준의 지역(local) 가중치는 다음과 같습니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">기준</th><th>A</th><th>B</th><th>C</th><th>CR</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">가격</td><td>0.5714</td><td>0.2857</td><td>0.1429</td><td>0.000</td></tr>
+                    <tr><td class="text-left font-semibold">성능</td><td>0.1220</td><td>0.3196</td><td>0.5584</td><td>0.016</td></tr>
+                    <tr><td class="text-left font-semibold">휴대성</td><td>0.5396</td><td>0.1634</td><td>0.2970</td><td>0.008</td></tr>
+                </tbody>
+            </table>
+
+            <h2 id="step4" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">4단계 — 일관성 검증 (CR)</h2>
+            <p>
+                “A가 B보다 중요하고, B가 C보다 중요하다면, A는 C보다 더 중요해야 한다.” 이 논리가 깨진 정도를 수치로 나타낸 것이
+                <strong>일관성 지수(CI)</strong>와 <strong>일관성 비율(CR)</strong>입니다.
+            </p>
+            <p class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-700">
+                CI = (λ<sub>max</sub> − n) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; CR = CI / RI
+            </p>
+            <p>
+                위 평가기준 행렬로 실제 계산해 보겠습니다. 가중치 벡터 (0.5396, 0.2970, 0.1634)를 행렬에 곱하면
+                (1.6238, 0.8936, 0.4918)이 되고, 이를 각 가중치로 나누면 3.0093 · 3.0088 · 3.0096 — 평균이 <strong>λ<sub>max</sub> = 3.0092</strong>입니다.
+            </p>
+            <ul class="list-disc pl-6 mb-4 space-y-1">
+                <li>CI = (3.0092 − 3) / (3 − 1) = <strong>0.0046</strong></li>
+                <li>n=3일 때 RI = 0.58 → CR = 0.0046 / 0.58 = <strong>0.008</strong></li>
+            </ul>
+            <p>
+                CR 0.008은 0.1보다 충분히 작으므로 이 응답은 일관성이 있습니다. 반대로 CR이 0.1을 넘으면 어느 비교에서 모순이 생겼는지 찾아
+                다시 묻거나 보정해야 합니다. 진단 방법과 실무 팁은
+                <a href="./ahp-cr-consistency-guide.html" class="text-indigo-600 font-semibold underline decoration-1 underline-offset-2 hover:text-indigo-800">AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁</a>에서 자세히 다룹니다.
+            </p>
+
+            <h2 id="step5" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">5단계 — 종합 순위 산출</h2>
+            <p>
+                마지막은 곱하고 더하는 일입니다. <strong>(기준 가중치 × 대안의 지역 가중치)</strong>를 모두 더하면 대안의 전역(global) 우선순위가 됩니다.
+            </p>
+            <table class="w-full text-sm text-center">
+                <thead>
+                    <tr><th class="text-left">대안</th><th>가격<br><span class="font-normal text-gray-500">0.5396</span></th><th>성능<br><span class="font-normal text-gray-500">0.2970</span></th><th>휴대성<br><span class="font-normal text-gray-500">0.1634</span></th><th>종합 점수</th><th>순위</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left font-semibold">A</td><td>0.3083</td><td>0.0362</td><td>0.0882</td><td class="font-bold text-indigo-600">0.4327</td><td>1</td></tr>
+                    <tr><td class="text-left font-semibold">B</td><td>0.1542</td><td>0.0949</td><td>0.0267</td><td class="font-bold">0.2758</td><td>3</td></tr>
+                    <tr><td class="text-left font-semibold">C</td><td>0.0771</td><td>0.1659</td><td>0.0485</td><td class="font-bold">0.2915</td><td>2</td></tr>
+                </tbody>
+            </table>
+            <p>
+                A가 0.4327로 1순위입니다. 성능이 가장 낮음에도 가격 가중치(0.5396)가 커서 역전이 일어난 것입니다.
+                이런 결과가 나오면 <strong>민감도 분석</strong>을 해 보는 것이 좋습니다. 가격 가중치를 0.4까지 낮추면 순위가 유지되는지,
+                C가 1위로 뒤집히는지 확인해 두면 “가격을 얼마나 중요하게 보느냐에 따라 결론이 달라진다”는 점을 보고서에 정직하게 쓸 수 있습니다.
+            </p>
+
+            <h2 id="checklist" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">실무 체크리스트</h2>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li>계층의 각 단계 항목이 7개 이내이고, 기준끼리 개념이 겹치지 않는가</li>
+                <li>모든 응답자에게 같은 기준 정의와 척도 방향(왼쪽 = A 우세)을 제시했는가</li>
+                <li>행렬의 역수 관계(<code>a<sub>ji</sub> = 1/a<sub>ij</sub></code>)가 깨진 응답이 없는가 — 엑셀 수작업에서 가장 흔한 오류입니다</li>
+                <li>행렬별 CR을 모두 확인했는가 (평균 CR만 보고하면 특정 기준의 붕괴를 놓칩니다)</li>
+                <li>응답자별 CR과 전체 CR 분포를 함께 보고했는가</li>
+                <li>종합 점수의 합이 1이 되는가 (반올림 오차 외에 1이 아니면 계산 경로를 의심)</li>
+                <li>상위 2개 대안의 차이가 반올림 오차 수준인지 확인했는가 — 차이가 작으면 “동등”으로 서술하는 편이 안전합니다</li>
+            </ul>
+
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-10 text-center">
+                <p class="font-bold text-gray-900 mb-2">쌍대비교 설문부터 가중치·CR 계산까지 자동으로</p>
+                <p class="text-sm text-gray-600 mb-5">AHP 마스터는 계층 입력만 하면 쌍대비교 문항을 자동 생성하고, 응답 수집·가중치 계산·일관성 검증·차트까지 한 번에 처리합니다.</p>
+                <a href="https://app.ahpmaster.com/" target="_blank" rel="noopener" class="inline-block bg-[#2563EB] text-white px-7 py-3.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/40">
+                    AHP 마스터 무료로 시작하기 →
+                </a>
+            </div>
+
+            <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">자주 묻는 질문</h2>
+            <div class="space-y-3 mb-6">
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">AHP 분석에서 평가 항목은 몇 개가 적당한가요?</summary>
+                    <p class="mt-3 text-sm">한 계층 안에서 같은 수준의 항목은 7개 이내, 많아도 9개를 넘기지 않는 것이 좋습니다. 항목이 늘어나면 쌍대비교 문항이 n(n−1)/2로 급격히 늘어 응답 피로가 커지고, 일관성 비율(CR)이 쉽게 무너집니다. 항목이 10개를 넘는다면 상위 기준을 하나 더 두어 2계층으로 나누세요.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">쌍대비교는 9점 척도 대신 다른 척도를 써도 되나요?</summary>
+                    <p class="mt-3 text-sm">가능합니다. 5점 척도나 7점 척도로도 분석은 됩니다. 다만 Saaty가 제안한 9점 척도가 심리학의 자극·반응 이론에 근거해 가장 널리 검증되어 있고, 대부분의 AHP 프로그램과 논문이 9점 척도를 기준으로 RI(난수지수) 표를 제시하므로 학술 논문에서는 9점 척도를 그대로 쓰는 편이 안전합니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">고유벡터법과 기하평균법 중 무엇으로 가중치를 구해야 하나요?</summary>
+                    <p class="mt-3 text-sm">일관성이 완전한 행렬에서는 두 방법의 결과가 같습니다. 일관성이 조금 어긋난 실제 데이터에서는 고유벡터법이 Saaty의 표준이고, 행기하평균법(각 행의 기하평균을 정규화)은 계산이 간단해 AHP의 근사법으로 널리 쓰입니다. 논문에는 어떤 방법을 썼는지 명시하고, 프로그램 결과와 손계산이 다를 수 있다는 점을 감안하면 됩니다.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">AHP 결과의 일관성 비율(CR)은 얼마 이하여야 하나요?</summary>
+                    <p class="mt-3 text-sm">일반적으로 0.1 미만이면 일관성이 있다고 봅니다. 문헌에 따라 n=3은 0.05, n=4는 0.08~0.09를 권고하는 경우도 있고, KDI 예비타당성조사는 별도로 0.15를 기준으로 환류(feedback)를 실시합니다. 자세한 내용은 <a href="./ahp-cr-consistency-guide.html" class="text-indigo-600 underline">AHP 일관성 비율(CR) 가이드</a>를 참고하세요.</p>
+                </details>
+                <details class="border border-gray-200 rounded-lg p-4">
+                    <summary class="font-bold text-gray-900">AHP 분석을 손으로 계산해야 하나요, 프로그램을 써야 하나요?</summary>
+                    <p class="mt-3 text-sm">설문 문항 수가 n(n−1)/2로 늘어나고 응답자가 여러 명이면 엑셀 손계산은 오류가 나기 쉽습니다. AHP 마스터 같은 도구를 쓰면 쌍대비교 설문 배포, 응답 수집, 가중치·CR 자동 계산, 차트 생성까지 한 번에 처리되고, 계산 과정은 논문에 그대로 인용할 수 있게 남길 수 있습니다.</p>
+                </details>
+            </div>
+
+            <!-- 관련 가이드 -->
+            <h2 class="text-2xl font-bold mt-12 mb-4 pl-3 border-l-4 border-blue-600">이어서 읽으면 좋은 가이드</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <a href="./ahp-online-survey-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 쌍대비교 온라인 설문지 생성 및 무료 배포 가이드 →</span>
+                </a>
+                <a href="./fuzzy-ahp-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">퍼지(Fuzzy) AHP란? 일반 AHP와의 차이 →</span>
+                </a>
+                <a href="./ahp-cr-consistency-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁 →</span>
+                </a>
+                <a href="./ahp-yeta-kdi-guide.html" class="block p-4 border border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-200 transition">
+                    <span class="font-bold text-gray-800">KDI 예비타당성조사 AHP 종합평가 가이드 →</span>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500">
+                홈에서 서비스 전체 보기 — <a href="/" class="text-indigo-600 underline">AHP 분석 프로그램 AHP 마스터</a>
+            </p>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center">
+        <p class="mb-2 font-bold text-gray-300">AHP Master</p>
+        <p class="text-sm">Copyright © 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

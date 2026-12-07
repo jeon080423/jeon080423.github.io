@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AHP 마스터 — AHP 분석·설문 가이드</title>
+    <link>https://www.ahpmaster.com/</link>
+    <description>AHP 분석 방법, 퍼지 AHP, 일관성 비율(CR), KDI 예비타당성조사 종합평가까지. AHP 마스터가 정리한 실무 가이드.</description>
+    <language>ko</language>
+    <lastBuildDate>Tue, 08 Dec 2026 06:30:00 +0900</lastBuildDate>
+    <generator>AHP Master</generator>
+    <atom:link href="https://www.ahpmaster.com/rss.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>AHP 분석 방법: 단계별 가이드 (계층 설계·9점 척도·가중치 계산·CR 검증 예시)</title>
+      <link>https://www.ahpmaster.com/ahp-analysis-guide.html</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/ahp-analysis-guide.html</guid>
+      <description>의사결정 계층 설계부터 쌍대비교 9점 척도, 고유벡터·기하평균법 가중치 계산, 일관성 비율(CR) 검증, 종합 순위 산출까지 실제 숫자 예시로 따라가는 AHP 분석 5단계.</description>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>퍼지(Fuzzy) AHP란? 일반 AHP와의 차이와 삼각 퍼지수 활용 사례</title>
+      <link>https://www.ahpmaster.com/fuzzy-ahp-guide.html</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/fuzzy-ahp-guide.html</guid>
+      <description>삼각 퍼지수와 퍼지 AHP의 계산 절차를 실제 숫자로 설명합니다. Buckley 기하평균법과 Chang 확장분석, 결과 해석법, 논문 심사에서 지적받는 포인트까지.</description>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>AHP 일관성 비율(CR) 0.1 미만 맞추는 실무 팁과 논문 심사 대응법</title>
+      <link>https://www.ahpmaster.com/ahp-cr-consistency-guide.html</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/ahp-cr-consistency-guide.html</guid>
+      <description>CR이 무너지는 원인과 모순이 큰 문항을 찾아내는 진단법, 실무 팁 10가지, 논문에 CR을 보고하는 표준 표와 방법 문단 예시.</description>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>KDI 예비타당성조사 AHP 종합평가 가이드 (극단값 배제·기하평균·B/C 비율 변환)</title>
+      <link>https://www.ahpmaster.com/ahp-yeta-kdi-guide.html</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/ahp-yeta-kdi-guide.html</guid>
+      <description>예타 AHP 종합평가의 계층 구조와 사전가중치 범위, 극단값 배제, 기하평균 종합, B/C 비율의 9점 척도 변환, CR 0.15 환류 기준, 0.5 판정까지.</description>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>AHP 쌍대비교 온라인 설문지 생성 및 무료 배포 가이드</title>
+      <link>https://www.ahpmaster.com/ahp-online-survey-guide.html</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/ahp-online-survey-guide.html</guid>
+      <description>쌍대비교 온라인 설문지 자동 생성, 구글 스프레드시트 실시간 연동, 응답 일관성(CR) 보조 기능까지 한 번에 정리한 배포 가이드.</description>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>AHP 분석 프로그램 · 온라인 AHP 설문·퍼지 AHP 통계 솔루션</title>
+      <link>https://www.ahpmaster.com/</link>
+      <guid isPermaLink="true">https://www.ahpmaster.com/</guid>
+      <description>AHP 분석과 온라인 설문을 웹에서 바로. 논문용 퍼지 AHP, 일관성 비율(CR) 자동 계산, KDI 예타 종합평가, 고급 시각화 차트까지.</description>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
+
+  </channel>
+</rss>
