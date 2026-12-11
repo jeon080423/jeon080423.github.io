@@ -48,6 +48,17 @@
           .then(function (r) { return r.json(); });
       });
   }
+  var LOG_URL = "https://yqeyfwckpwtyzpncxceb.supabase.co/functions/v1/visit-count";
+  function logRedirect(rule, city) {
+    try {
+      var body = JSON.stringify({ event: "office_redirect", source: "landing", rule: rule, city: city });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(LOG_URL, new Blob([body], { type: "application/json" }));
+      } else {
+        fetch(LOG_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  }
   root.style.visibility = "hidden";
   var settled = false;
   function finish() { if (!settled) { settled = true; show(); } }
@@ -64,13 +75,13 @@
       for (var j = 0; j < TARGET_CITIES.length; j++) {
         if (city.indexOf(TARGET_CITIES[j]) !== -1) { inCity = true; break; }
       }
-      if (inRange && inCity) { return true; }
+      if (inRange && inCity) { return { match: true, rule: "range", city: city }; }
       return sha256Hex(ip).then(function (h) {
-        return h && OFFICE_IP_HASHES.indexOf(h) !== -1;
+        return { match: !!(h && OFFICE_IP_HASHES.indexOf(h) !== -1), rule: "hash", city: city };
       });
     })
-    .then(function (match) {
-      if (match) { window.location.replace(REDIRECT_URL); }
+    .then(function (res) {
+      if (res.match) { logRedirect(res.rule, res.city); window.location.replace(REDIRECT_URL); }
       else { finish(); }
     })
     .catch(function () { finish(); });
