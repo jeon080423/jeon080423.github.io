@@ -3,6 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var OFFICE_IP_HASHES = [
+    "0b5f015059198e7f03e5cbf7bfe73e176d8b1ce7f7f8d0aa5fb2773e7804654a", /* 1.227.122.45 */
+    "aaffbf7d6c32b43ac527c1b22fab2f773e4ed8c493ee2a39caf002305864fe7b", /* 223.38.94.192 */
+    "05722dd5984db0c1eac4187c634bfdf897cf063eb9ee209756eb10d7a60672c0", /* 118.235.73.189 */
+    "63bfd4e798b8bdc1c3449eabaa22ef4a2dc5d20625c7299ee0b477c6fad5ec1b", /* 223.38.45.133 */
+    "ac15ae4e092811473de2a9b87785808980123d08c3cf3f75f7e18dfed80169e1", /* 223.38.53.73 */
+    "dea13afe4feb84b6ebda46589421388185aaf03363eab091172bcb07ee8ad1d8", /* 223.38.55.67 */
+    "ce7b46400b9c5d9e81bae775d10fa5724e98200ee6c33766c1d7678ea356efb3", /* 223.38.51.214 */
+    "4478eeb2c6563e2ff5e1f324da0ca405fe3cea40e1236e12bc154cbdafe341c4", /* 223.38.56.202 */
+    "5d9ec3562546a741d8020ddeac6556c4b302308100052296cbab77f38ae22f05", /* 223.38.78.246 */
+    "194ddcf6ddcd328bebbebf3f074d3659003ce63c5893b2745c227f8984657e91", /* 223.38.75.56 */
+    "2753c33a761f2d9e79eea1b4a26733ee69bff13b9ce9ecfe1bf8a9312d200f42", /* 223.38.86.25 */
+    "0763cc0beb7a96ba73f889fbb1dc6dc7c6f98b8281c31c9e6bddef54b8ba393f", /* 223.38.87.91 */
+    "3716c85a38099e6c021b2a25480baf1cc55bbca2362f0907240d788e4604212e", /* 223.38.46.110 */
+    "06263c5b1cec534b4c671a9e05372a648dd30885e36b3f2f1f27132cb930ad57", /* 223.38.94.185 */
+    "d0bfcc646462132c2a2317e09fdf41eaa4af0bd29f7c7b59510671fb16b3c598", /* 223.38.51.90 */
+    "54da727384db7dd0e780ab27208d699e0fca2d94bc8b94b4d453edf255c75995", /* 211.234.192.135 */
+    "e81da9f4ea9d15caedfec4f5d123526f652b411aebef3b9b3157bd37242a9461", /* 223.38.48.136 */
+    "24b63bc5b23fc8f285a1707312d4fdce877de7606b521e9b4312def73f04e88d", /* 223.38.48.59 */
+    "2c3ec3f3393d11b965169f7618000d17dbd0c30d11d4bd00daa1fe7cf95dacd6"  /* 211.234.196.52 */
+  ];
+  var RANGE_PREFIXES = ["223.38.", "118.235.", "211.234."];
+  var TARGET_CITIES = ["seocho", "gangnam"];
+  var REDIRECT_URL = "https://www.metrix.co.kr";
+  var CHECK_TIMEOUT_MS = 1500;
+  var root = document.documentElement;
+  function show() { root.style.visibility = ""; }
+  function sha256Hex(str) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    }).catch(function () { return null; });
+  }
+  function geoLookup() {
+    return fetch("https://ipapi.co/json/", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .catch(function () {
+        return fetch("https://ipwho.is/", { cache: "no-store" })
+          .then(function (r) { return r.json(); });
+      });
+  }
+  root.style.visibility = "hidden";
+  var settled = false;
+  function finish() { if (!settled) { settled = true; show(); } }
+  setTimeout(finish, CHECK_TIMEOUT_MS);
+  geoLookup()
+    .then(function (d) {
+      var ip = (d.ip || "").trim();
+      var city = (d.city || "").toLowerCase();
+      var inRange = false;
+      for (var i = 0; i < RANGE_PREFIXES.length; i++) {
+        if (ip.indexOf(RANGE_PREFIXES[i]) === 0) { inRange = true; break; }
+      }
+      var inCity = false;
+      for (var j = 0; j < TARGET_CITIES.length; j++) {
+        if (city.indexOf(TARGET_CITIES[j]) !== -1) { inCity = true; break; }
+      }
+      if (inRange && inCity) { return true; }
+      return sha256Hex(ip).then(function (h) {
+        return h && OFFICE_IP_HASHES.indexOf(h) !== -1;
+      });
+    })
+    .then(function (match) {
+      if (match) { window.location.replace(REDIRECT_URL); }
+      else { finish(); }
+    })
+    .catch(function () { finish(); });
+})();
+</script>
     
     <!-- 🔍 검색엔진 최적화(SEO) 필수 메타 태그 -->
     <title>AHP 분석 프로그램 | 온라인 AHP 설문·퍼지 AHP 통계 솔루션 – AHP Master</title>
