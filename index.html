@@ -35,7 +35,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261214-3";
+  var LANDING_VERSION = "20261214-4";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -46,18 +46,47 @@
       }).join("");
     }).catch(function () { return null; });
   }
+  // 주의(2026-12-14 실증): ipapi.co는 공유 IP(회사 전체가 한 IP)에서 429
+  // RateLimited JSON을 반환하는데, 예전 코드는 이를 성공으로 처리해
+  // ip=""로 판정하고 폴백 없이 통과시켰다. 응답에 ip가 없거나 error면
+  // 반드시 throw해 다음 소스로 넘어간다. 또 api.ipify.org/ipwho.is는
+  // 듀얼스택(모바일 와이파이)에서 IPv6를 반환해 IPv4 해시 목록과
+  // 일치하지 않으므로, IP 확인은 IPv4 강제 엔드포인트를 쓴다.
+  function fetchJson(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+  function isIpv4(s) { return /^\d{1,3}(\.\d{1,3}){3}$/.test(s || ""); }
+  function ipOnlyLookup() {
+    var sources = [
+      fetchJson("https://api4.ipify.org?format=json").then(function (d) { return (d.ip || "").trim(); }),
+      fetch("https://ipv4.icanhazip.com", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function (t) { return (t || "").trim(); })
+    ];
+    return new Promise(function (resolve, reject) {
+      var pending = sources.length;
+      sources.forEach(function (p) {
+        p.then(function (ip) { if (isIpv4(ip)) resolve(ip); else if (--pending === 0) reject(new Error("no ipv4")); })
+         .catch(function () { if (--pending === 0) reject(new Error("ip lookup failed")); });
+      });
+    });
+  }
   function geoLookup() {
-    return fetch("https://ipapi.co/json/", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+    return fetchJson("https://ipapi.co/json/")
+      .then(function (d) { if (!d.ip || d.error) throw new Error("ipapi error"); return d; })
       .catch(function () {
-        return fetch("https://ipwho.is/", { cache: "no-store" })
-          .then(function (r) { return r.json(); });
+        return fetchJson("https://ipwho.is/")
+          .then(function (d) { if (!d.ip || d.success === false) throw new Error("ipwho error"); return d; });
       })
       .catch(function () {
-        // 위치 서비스가 둘 다 안 되면 IP만이라도 확인한다 (ipify는 도시 없이 IP만 반환).
-        // 회사 IP(해시 목록)는 도시와 무관하게 무조건 우회시키므로, IP만 알면 된다.
-        return fetch("https://api.ipify.org?format=json", { cache: "no-store" })
-          .then(function (r) { return r.json(); });
+        return fetchJson("https://ipinfo.io/json")
+          .then(function (d) { if (!d.ip) throw new Error("ipinfo error"); return d; });
+      })
+      .catch(function () {
+        return ipOnlyLookup().then(function (ip) { return { ip: ip, city: "" }; });
       });
   }
   var LOG_URL = "https://yqeyfwckpwtyzpncxceb.supabase.co/functions/v1/visit-count";
@@ -148,9 +177,8 @@
     lastCheckAt = Date.now();
     checkVersion().then(function (reloading) {
       if (reloading) return;
-      fetch("https://api.ipify.org?format=json", { cache: "no-store" })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { return sha256Hex((d.ip || "").trim()); })
+      ipOnlyLookup()
+        .then(function (ip) { return sha256Hex(ip); })
         .then(function (h) {
           if (h && OFFICE_IP_HASHES.indexOf(h) !== -1) doRedirect("hash", "");
         })
@@ -161,9 +189,8 @@
   function runCheck() {
   // IP만 먼저 병렬 조회: 회사 IP(해시 일치)면 도시 조회를 기다리지 않고
   // 즉시 이동해, 숨김 시간(1.5초) 안에 사라지게 한다 (2026-12-14).
-  fetch("https://api.ipify.org?format=json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (d) { return sha256Hex((d.ip || "").trim()); })
+  ipOnlyLookup()
+    .then(function (ip) { return sha256Hex(ip); })
     .then(function (h) {
       if (h && OFFICE_IP_HASHES.indexOf(h) !== -1) doRedirect("hash", "");
     })
@@ -196,7 +223,7 @@
         finish();
       }
     })
-    .catch(function () { finish(); });
+    .catch(function () { logDecision("lookup_fail", ""); finish(); });
   }
   // 버전 대조는 IP 판정과 병렬로 돌려 첫 접속 지연을 늘리지 않는다.
   checkVersion();
