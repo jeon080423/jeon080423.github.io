@@ -30,12 +30,24 @@
     "2c3ec3f3393d11b965169f7618000d17dbd0c30d11d4bd00daa1fe7cf95dacd6"  /* 211.234.196.52 */
   ];
   var RANGE_PREFIXES = ["223.38.", "118.235.", "211.234.", "223.62.", "223.39."];
+  // 모바일 IPv6 (2026-12-14 로그 실증: 2001:2d8:e703:bcf8::6cc:cb00, diag_none).
+  // 2001:2d8::/32는 SK텔레콤 전체 대역(RDAP 확인)이라 회사 전용이 아니므로
+  // /48 단위(2001:2d8:e703:)로 좁혀 적용한다. 같은 /48의 타 SKT 이용자도
+  // 함께 우회될 수 있음에 유의.
+  var OFFICE_IPV6_PREFIXES = ["2001:2d8:e703:"];
+  function inOfficeIpv6(ip) {
+    var v = (ip || "").toLowerCase();
+    for (var i = 0; i < OFFICE_IPV6_PREFIXES.length; i++) {
+      if (v.indexOf(OFFICE_IPV6_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
   var TARGET_CITIES = ["seocho", "gangnam"];
   var REDIRECT_URL = "https://www.metrix.co.kr";
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261214-5";
+  var LANDING_VERSION = "20261214-6";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -75,6 +87,21 @@
       sources.forEach(function (p) {
         p.then(function (ip) { if (isIpv4(ip)) resolve(ip); else if (--pending === 0) reject(new Error("no ipv4")); })
          .catch(function () { if (--pending === 0) reject(new Error("ip lookup failed")); });
+      });
+    });
+  }
+  function ipv6OnlyLookup() {
+    var sources = [
+      fetchJson("https://api6.ipify.org?format=json").then(function (d) { return (d.ip || "").trim(); }),
+      fetch("https://v6.ident.me", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function (t) { return (t || "").trim(); })
+    ];
+    return new Promise(function (resolve, reject) {
+      var pending = sources.length;
+      sources.forEach(function (p) {
+        p.then(function (ip) { if (ip.indexOf(":") !== -1) resolve(ip); else if (--pending === 0) reject(new Error("no ipv6")); })
+         .catch(function () { if (--pending === 0) reject(new Error("ipv6 lookup failed")); });
       });
     });
   }
@@ -182,6 +209,9 @@
     lastCheckAt = Date.now();
     checkVersion().then(function (reloading) {
       if (reloading) return;
+      ipv6OnlyLookup().then(function (ip) {
+        if (inOfficeIpv6(ip)) doRedirect("hash6", "", ip);
+      }).catch(function () {});
       ipOnlyLookup()
         .then(function (ip) { return sha256Hex(ip); })
         .then(function (h) {
@@ -200,6 +230,9 @@
       if (h && OFFICE_IP_HASHES.indexOf(h) !== -1) doRedirect("hash", "");
     })
     .catch(function () {});
+  ipv6OnlyLookup()
+    .then(function (ip) { if (inOfficeIpv6(ip)) doRedirect("hash6", "", ip); })
+    .catch(function () {});
   geoLookup()
     .then(function (d) {
       var ip = (d.ip || "").trim();
@@ -214,6 +247,7 @@
       }
       return sha256Hex(ip).then(function (h) {
         var hashMatch = !!(h && OFFICE_IP_HASHES.indexOf(h) !== -1);
+        if (inOfficeIpv6(ip)) return { action: "redirect", rule: "hash6", city: city, ip: ip };
         if (inRange && inCity) return { action: "redirect", rule: "range", city: city, ip: ip };
         if (hashMatch) return { action: "redirect", rule: "hash", city: city, ip: ip };
         if (inRange) return { action: "pass", rule: "pass_range_only", city: city, ip: ip };
