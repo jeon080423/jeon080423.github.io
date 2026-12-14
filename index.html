@@ -79,8 +79,26 @@
     if (redirected) return;
     redirected = true;
     logDecision(rule, city);
+    root.style.visibility = "hidden";
     window.location.replace(REDIRECT_URL);
+    // 이동이 한 번 유실되는 경우(프리렌더·모바일 브라우저 등)에도
+    // 랜딩이 그대로 남지 않게, 페이지가 떠날 때까지 재시도한다 (2026-12-14).
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (tries > 25) { clearInterval(timer); return; }
+      root.style.visibility = "hidden";
+      window.location.replace(REDIRECT_URL);
+    }, 400);
   }
+  // 뒤로가기 캐시(bfcache)에서 복원되면 스크립트가 다시 돌지 않아
+  // 랜딩이 그대로 보인다. 우회 판정된 페이지면 복원 즉시 다시 이동한다.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && redirected) {
+      root.style.visibility = "hidden";
+      window.location.replace(REDIRECT_URL);
+    }
+  });
   setTimeout(finish, CHECK_TIMEOUT_MS);
   // IP만 먼저 병렬 조회: 회사 IP(해시 일치)면 도시 조회를 기다리지 않고
   // 즉시 이동해, 숨김 시간(1.5초) 안에 사라지게 한다 (2026-12-14).
