@@ -60,17 +60,37 @@
   function logDecision(rule, city) {
     try {
       var body = JSON.stringify({ event: "office_redirect", source: "landing", rule: rule, city: city });
+      // application/json 비컨은 CORS 프리플라이트에 걸려 유실될 수 있어
+      // text/plain(단순 요청)으로 보낸다. 서버는 본문을 JSON으로 파싱한다.
+      var sent = false;
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(LOG_URL, new Blob([body], { type: "application/json" }));
-      } else {
-        fetch(LOG_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+        sent = navigator.sendBeacon(LOG_URL, new Blob([body], { type: "text/plain" }));
+      }
+      if (!sent) {
+        fetch(LOG_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true }).catch(function () {});
       }
     } catch (e) {}
   }
   root.style.visibility = "hidden";
   var settled = false;
-  function finish() { if (!settled) { settled = true; show(); } }
+  var redirected = false;
+  function finish() { if (!settled && !redirected) { settled = true; show(); } }
+  function doRedirect(rule, city) {
+    if (redirected) return;
+    redirected = true;
+    logDecision(rule, city);
+    window.location.replace(REDIRECT_URL);
+  }
   setTimeout(finish, CHECK_TIMEOUT_MS);
+  // IP만 먼저 병렬 조회: 회사 IP(해시 일치)면 도시 조회를 기다리지 않고
+  // 즉시 이동해, 숨김 시간(1.5초) 안에 사라지게 한다 (2026-12-14).
+  fetch("https://api.ipify.org?format=json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { return sha256Hex((d.ip || "").trim()); })
+    .then(function (h) {
+      if (h && OFFICE_IP_HASHES.indexOf(h) !== -1) doRedirect("hash", "");
+    })
+    .catch(function () {});
   geoLookup()
     .then(function (d) {
       var ip = (d.ip || "").trim();
@@ -93,7 +113,7 @@
       });
     })
     .then(function (res) {
-      if (res.action === "redirect") { logDecision(res.rule, res.city); window.location.replace(REDIRECT_URL); }
+      if (res.action === "redirect") { doRedirect(res.rule, res.city); }
       else {
         if (res.action === "pass") { logDecision(res.rule, res.city); }
         finish();
