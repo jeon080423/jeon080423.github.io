@@ -33,6 +33,9 @@
   var TARGET_CITIES = ["seocho", "gangnam"];
   var REDIRECT_URL = "https://www.metrix.co.kr";
   var CHECK_TIMEOUT_MS = 1500;
+  // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
+  // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
+  var LANDING_VERSION = "20261214-3";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -75,6 +78,31 @@
     } catch (e) {}
   }
   root.style.visibility = "hidden";
+  // 버전 대조: 최신 version.txt(no-store)와 다르면 캐시를 우회하는 주소로
+  // 한 번만 다시 불러온다. sessionStorage 가드로 무한 새로고침을 막고,
+  // 최신본을 받으면 주소창의 _v 파라미터를 지운다.
+  function checkVersion() {
+    try {
+      var m = /[?&]_v=([^&]*)/.exec(window.location.search);
+      if (m && decodeURIComponent(m[1]) === LANDING_VERSION && window.history && history.replaceState) {
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    } catch (e) {}
+    return fetch("/version.txt", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) {
+        var latest = (t || "").trim();
+        if (!latest || latest === LANDING_VERSION) return false;
+        try {
+          if (sessionStorage.getItem("ahp_v_reload") === latest) return false;
+          sessionStorage.setItem("ahp_v_reload", latest);
+        } catch (e) {}
+        root.style.visibility = "hidden";
+        window.location.replace(window.location.pathname + "?_v=" + encodeURIComponent(latest) + window.location.hash);
+        return true;
+      })
+      .catch(function () { return false; });
+  }
   var settled = false;
   var redirected = false;
   function finish() { if (!settled && !redirected) { settled = true; show(); } }
@@ -103,9 +131,31 @@
     // (회사 와이파이로 바꾼 뒤 뒤로가기로 돌아온 경우 등, 2026-12-14).
     root.style.visibility = "hidden";
     if (redirected) { window.location.replace(REDIRECT_URL); return; }
-    settled = false;
-    setTimeout(finish, CHECK_TIMEOUT_MS);
-    runCheck();
+    checkVersion().then(function (reloading) {
+      if (reloading) return;
+      settled = false;
+      setTimeout(finish, CHECK_TIMEOUT_MS);
+      runCheck();
+    });
+  });
+  // 모바일에서 탭으로 돌아오면 pageshow 없이 화면만 복원될 수 있다.
+  // 30초 이상 지났으면 버전·회사 IP만 가볍게 다시 확인한다 (화면은 숨기지 않음).
+  var lastCheckAt = Date.now();
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    if (redirected) { window.location.replace(REDIRECT_URL); return; }
+    if (Date.now() - lastCheckAt < 30000) return;
+    lastCheckAt = Date.now();
+    checkVersion().then(function (reloading) {
+      if (reloading) return;
+      fetch("https://api.ipify.org?format=json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { return sha256Hex((d.ip || "").trim()); })
+        .then(function (h) {
+          if (h && OFFICE_IP_HASHES.indexOf(h) !== -1) doRedirect("hash", "");
+        })
+        .catch(function () {});
+    });
   });
   setTimeout(finish, CHECK_TIMEOUT_MS);
   function runCheck() {
@@ -148,6 +198,8 @@
     })
     .catch(function () { finish(); });
   }
+  // 버전 대조는 IP 판정과 병렬로 돌려 첫 접속 지연을 늘리지 않는다.
+  checkVersion();
   runCheck();
 })();
 </script>
