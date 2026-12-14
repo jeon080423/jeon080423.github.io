@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <script>
 (function () {
   var OFFICE_IP_HASHES = [
@@ -94,12 +97,18 @@
   // 뒤로가기 캐시(bfcache)에서 복원되면 스크립트가 다시 돌지 않아
   // 랜딩이 그대로 보인다. 우회 판정된 페이지면 복원 즉시 다시 이동한다.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && redirected) {
-      root.style.visibility = "hidden";
-      window.location.replace(REDIRECT_URL);
-    }
+    if (!e.persisted) return;
+    // bfcache 복원: 스크립트가 다시 돌지 않으므로 여기서 재검증한다.
+    // 우회 판정됐던 페이지면 즉시 이동, 아니면 IP 판정을 다시 돌린다
+    // (회사 와이파이로 바꾼 뒤 뒤로가기로 돌아온 경우 등, 2026-12-14).
+    root.style.visibility = "hidden";
+    if (redirected) { window.location.replace(REDIRECT_URL); return; }
+    settled = false;
+    setTimeout(finish, CHECK_TIMEOUT_MS);
+    runCheck();
   });
   setTimeout(finish, CHECK_TIMEOUT_MS);
+  function runCheck() {
   // IP만 먼저 병렬 조회: 회사 IP(해시 일치)면 도시 조회를 기다리지 않고
   // 즉시 이동해, 숨김 시간(1.5초) 안에 사라지게 한다 (2026-12-14).
   fetch("https://api.ipify.org?format=json", { cache: "no-store" })
@@ -138,6 +147,8 @@
       }
     })
     .catch(function () { finish(); });
+  }
+  runCheck();
 })();
 </script>
     
