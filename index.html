@@ -70,7 +70,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261214-9";
+  var LANDING_VERSION = "20261215-1";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -148,6 +148,14 @@
   // 들어왔고 왜 우회되지 않았는지 나중에 확인할 수 있게 한다 (2026-12-12).
   function logDecision(rule, city, ip) {
     try {
+      // 랜딩 방문 1건당 판정 기록 1건: 같은 세션에서 통과 기록이 중복되지
+      // 않게 막되, 통과 뒤 리다이렉트로 바뀌면 리다이렉트 기록은 남긴다.
+      var isRedirect = (rule === "hash" || rule === "hash6" || rule === "range");
+      var loggedKey = isRedirect ? "ahp_redirect_logged" : "ahp_pass_logged";
+      try {
+        if (sessionStorage.getItem(loggedKey)) return;
+        sessionStorage.setItem(loggedKey, "1");
+      } catch (e) {}
       var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "|m" : "|d";
       var body = JSON.stringify({ event: "office_redirect", source: "landing", rule: rule, city: (city || "") + mob, ip: ip || "" });
       // application/json 비컨은 CORS 프리플라이트에 걸려 유실될 수 있어
