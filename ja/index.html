@@ -70,7 +70,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261215-2";
+  var LANDING_VERSION = "20261215-3";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -271,6 +271,14 @@
       var inRange = false;
       for (var i = 0; i < RANGE_PREFIXES.length; i++) {
         if (ip.indexOf(RANGE_PREFIXES[i]) === 0) { inRange = true; break; }
+      }
+      // KT·LG U+·SKT 모바일 IPv6 대역도 통신사 대역으로 본다.
+      // 도시가 강남·서초이거나 시청 반경 안일 때만 우회하므로
+      // 다른 지역 모바일은 통과한다 (2026-12-15).
+      var carrier6 = ["2001:2b0:", "2001:2b8:", "2406:5900:", "2001:270:", "2001:2d8:"];
+      var ip6 = ip.toLowerCase();
+      for (var k = 0; k < carrier6.length; k++) {
+        if (ip6.indexOf(carrier6[k]) === 0) { inRange = true; break; }
       }
       var inCity = false;
       for (var j = 0; j < TARGET_CITIES.length; j++) {
