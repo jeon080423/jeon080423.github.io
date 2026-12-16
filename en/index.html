@@ -9,32 +9,14 @@
 <script>
 (function () {
   var OFFICE_IP_HASHES = [
-    "0b5f015059198e7f03e5cbf7bfe73e176d8b1ce7f7f8d0aa5fb2773e7804654a", /* 1.227.122.45 */
-    "aaffbf7d6c32b43ac527c1b22fab2f773e4ed8c493ee2a39caf002305864fe7b", /* 223.38.94.192 */
-    "05722dd5984db0c1eac4187c634bfdf897cf063eb9ee209756eb10d7a60672c0", /* 118.235.73.189 */
-    "63bfd4e798b8bdc1c3449eabaa22ef4a2dc5d20625c7299ee0b477c6fad5ec1b", /* 223.38.45.133 */
-    "ac15ae4e092811473de2a9b87785808980123d08c3cf3f75f7e18dfed80169e1", /* 223.38.53.73 */
-    "dea13afe4feb84b6ebda46589421388185aaf03363eab091172bcb07ee8ad1d8", /* 223.38.55.67 */
-    "ce7b46400b9c5d9e81bae775d10fa5724e98200ee6c33766c1d7678ea356efb3", /* 223.38.51.214 */
-    "4478eeb2c6563e2ff5e1f324da0ca405fe3cea40e1236e12bc154cbdafe341c4", /* 223.38.56.202 */
-    "5d9ec3562546a741d8020ddeac6556c4b302308100052296cbab77f38ae22f05", /* 223.38.78.246 */
-    "194ddcf6ddcd328bebbebf3f074d3659003ce63c5893b2745c227f8984657e91", /* 223.38.75.56 */
-    "2753c33a761f2d9e79eea1b4a26733ee69bff13b9ce9ecfe1bf8a9312d200f42", /* 223.38.86.25 */
-    "0763cc0beb7a96ba73f889fbb1dc6dc7c6f98b8281c31c9e6bddef54b8ba393f", /* 223.38.87.91 */
-    "3716c85a38099e6c021b2a25480baf1cc55bbca2362f0907240d788e4604212e", /* 223.38.46.110 */
-    "06263c5b1cec534b4c671a9e05372a648dd30885e36b3f2f1f27132cb930ad57", /* 223.38.94.185 */
-    "d0bfcc646462132c2a2317e09fdf41eaa4af0bd29f7c7b59510671fb16b3c598", /* 223.38.51.90 */
-    "54da727384db7dd0e780ab27208d699e0fca2d94bc8b94b4d453edf255c75995", /* 211.234.192.135 */
-    "e81da9f4ea9d15caedfec4f5d123526f652b411aebef3b9b3157bd37242a9461", /* 223.38.48.136 */
-    "24b63bc5b23fc8f285a1707312d4fdce877de7606b521e9b4312def73f04e88d", /* 223.38.48.59 */
-    "2c3ec3f3393d11b965169f7618000d17dbd0c30d11d4bd00daa1fe7cf95dacd6"  /* 211.234.196.52 */
+    "0b5f015059198e7f03e5cbf7bfe73e176d8b1ce7f7f8d0aa5fb2773e7804654a" /* 1.227.122.45 */
   ];
   // 통신사 대역: SKT(218.39., 223.62., 223.39.)·LG U+(223.38., 118.235.)·
   // KT(211.234.). 2026-12-14 이사님 결정 "시청·강남·서초만 막아줘":
   // 대역 전체 차단은 제거하고, 통신사 대역이면서 도시가 강남·서초이거나
   // 좌표가 서울시청(37.566, 126.978) 반경 약 2km 이내일 때만 우회한다.
   // 다른 지역 모바일 고객은 정상 접속한다.
-  var RANGE_PREFIXES = ["218.39.", "223.38.", "118.235.", "211.234.", "223.62.", "223.39."];
+  var RANGE_PREFIXES = ["218.39.", "223.62.", "223.39."]; // SKT only (2026-12-16: LG U+/KT excluded)
   var CITY_HALL = { lat: 37.566, lon: 126.978, radiusKm: 2 };
   function coordsOf(d) {
     var lat = parseFloat(d.latitude), lon = parseFloat(d.longitude);
@@ -57,7 +39,7 @@
   // 2001:2d8::/32는 SK텔레콤 전체 대역(RDAP 확인)이라 회사 전용이 아니므로
   // /48 단위(2001:2d8:e703:)로 좁혀 적용한다. 같은 /48의 타 SKT 이용자도
   // 함께 우회될 수 있음에 유의.
-  var OFFICE_IPV6_PREFIXES = ["2001:2d8:ee4b:aa5c::104:b00", "2001:4430:c15a:d3bc:8a72:c328:e8c3:cb1a"];
+  var OFFICE_IPV6_PREFIXES = ["2001:2d8:ee4b:aa5c::104:b00"];
   function inOfficeIpv6(ip) {
     var v = (ip || "").toLowerCase();
     for (var i = 0; i < OFFICE_IPV6_PREFIXES.length; i++) {
@@ -70,7 +52,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261215-6";
+  var LANDING_VERSION = "20261216-1";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
