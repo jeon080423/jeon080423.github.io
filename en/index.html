@@ -9,7 +9,8 @@
 <script>
 (function () {
   var OFFICE_IP_HASHES = [
-    "0b5f015059198e7f03e5cbf7bfe73e176d8b1ce7f7f8d0aa5fb2773e7804654a" /* 1.227.122.45 */
+    "0b5f015059198e7f03e5cbf7bfe73e176d8b1ce7f7f8d0aa5fb2773e7804654a", /* office */
+    "4ecea0abf90b81d7f3d8029595f33a375cbd33471ad86066ee88fe1d4756fdc2" /* 218.39.164.122 mobile 2026-12-16 */
   ];
   // 통신사 대역: SKT(218.39., 223.62., 223.39.)·LG U+(223.38., 118.235.)·
   // KT(211.234.). 2026-12-14 이사님 결정 "시청·강남·서초만 막아줘":
@@ -52,7 +53,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261216-9";
+  var LANDING_VERSION = "20261216-10";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
