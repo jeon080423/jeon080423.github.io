@@ -55,7 +55,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261216-14";
+  var LANDING_VERSION = "20261216-15";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -316,12 +316,9 @@
       var info = "gps:" + pos.coords.latitude.toFixed(4) + "," + pos.coords.longitude.toFixed(4) + ",acc" + Math.round(pos.coords.accuracy) + "m,dist" + distKm.toFixed(2) + "km";
       if (isTest) {
         logDecision("gps_test", info, "");
-        alert("GPS 테스트
-현재 위치: " + pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5) +
-          "
-정확도: 약 " + Math.round(pos.coords.accuracy) + "m" +
-          "
-회사까지 거리: 약 " + distKm.toFixed(2) + "km");
+        alert("GPS 테스트\n현재 위치: " + pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5) +
+          "\n정확도: 약 " + Math.round(pos.coords.accuracy) + "m" +
+          "\n회사까지 거리: 약 " + distKm.toFixed(2) + "km");
         return;
       }
       if (distKm <= 0.5) { doRedirect("gps_500m", info, ""); }
