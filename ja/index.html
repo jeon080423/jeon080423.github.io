@@ -52,7 +52,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261216-5";
+  var LANDING_VERSION = "20261216-6";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -313,7 +313,7 @@
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
   checkVersion();
-  runCheck();
+  if (!/[?&]gps=1/.test(window.location.search)) runCheck(); else finish();
 })();
 </script>
 <title>AHPプログラム | オンラインAHPアンケート・一対比較分析 – AHP Master</title>
