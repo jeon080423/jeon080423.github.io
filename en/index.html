@@ -39,7 +39,7 @@
   // 2001:2d8::/32는 SK텔레콤 전체 대역(RDAP 확인)이라 회사 전용이 아니므로
   // /48 단위(2001:2d8:e703:)로 좁혀 적용한다. 같은 /48의 타 SKT 이용자도
   // 함께 우회될 수 있음에 유의.
-  var OFFICE_IPV6_PREFIXES = ["2001:2d8:ee4b:aa5c::104:b00"];
+  var OFFICE_IPV6_PREFIXES = ["2001:2d8:ee4b:aa5c::104:b00", "2001:4430:c15a:d3bc:8a72:c328:e8c3:cb1a"];
   function inOfficeIpv6(ip) {
     var v = (ip || "").toLowerCase();
     for (var i = 0; i < OFFICE_IPV6_PREFIXES.length; i++) {
@@ -52,7 +52,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261216-1";
+  var LANDING_VERSION = "20261216-2";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
