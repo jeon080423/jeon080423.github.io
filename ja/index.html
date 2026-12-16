@@ -52,7 +52,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261216-6";
+  var LANDING_VERSION = "20261216-7";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -172,7 +172,7 @@
           sessionStorage.setItem("ahp_v_reload", latest);
         } catch (e) {}
         root.style.visibility = "hidden";
-        window.location.replace(window.location.pathname + "?_v=" + encodeURIComponent(latest) + window.location.hash);
+        window.location.replace(window.location.pathname + "?_v=" + encodeURIComponent(latest) + (/[?&]gps=1/.test(window.location.search) ? "&gps=1" : "") + window.location.hash);
         return true;
       })
       .catch(function () { return false; });
@@ -209,7 +209,7 @@
       if (reloading) return;
       settled = false;
       setTimeout(finish, CHECK_TIMEOUT_MS);
-      runCheck();
+      if (!/[?&]gps=1/.test(window.location.search)) runCheck(); else finish();
     });
   });
   // 모바일에서 탭으로 돌아오면 pageshow 없이 화면만 복원될 수 있다.
