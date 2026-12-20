@@ -14,8 +14,7 @@
   ];
   // 모바일 IP 목록: 일치하면 리다이렉트한다 (GPS 삭제 후 규칙, 2026-12-19).
   var MOBILE_IP_HASHES = [
-    "4ecea0abf90b81d7f3d8029595f33a375cbd33471ad86066ee88fe1d4756fdc2", /* 218.39.164.122 */
-    "3b58bbc8857d0a95a18bf3da1d2e2509f9ddb5608f39a24a303b870cfc1491f6" /* 223.38.85.211 */
+    "4ecea0abf90b81d7f3d8029595f33a375cbd33471ad86066ee88fe1d4756fdc2" /* 218.39.164.122 SKT only (2026-12-20) */
   ];
   // 통신사 대역: SKT(218.39., 223.62., 223.39.)·LG U+(223.38., 118.235.)·
   // KT(211.234.). 2026-12-14 이사님 결정 "시청·강남·서초만 막아줘":
@@ -58,7 +57,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261220-3";
+  var LANDING_VERSION = "20261220-4";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
