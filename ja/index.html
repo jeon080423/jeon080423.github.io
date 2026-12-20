@@ -58,7 +58,7 @@
   var CHECK_TIMEOUT_MS = 1500;
   // 랜딩 버전: index/ja/en 또는 이 스니펫을 바꿀 때마다 version.txt와 함께 올린다.
   // 캐시된 옛 페이지가 새 코드 없이 뜨는 것을 막기 위한 대조용 (2026-12-14).
-  var LANDING_VERSION = "20261219-1";
+  var LANDING_VERSION = "20261220-1";
   var root = document.documentElement;
   function show() { root.style.visibility = ""; }
   function sha256Hex(str) {
@@ -235,14 +235,10 @@
     lastCheckAt = Date.now();
     checkVersion().then(function (reloading) {
       if (reloading) return;
-      ipv6OnlyLookup().then(function (ip) {
-        if (inOfficeIpv6(ip)) setMobileMatch("hash6", "", ip);
-      }).catch(function () {});
       ipOnlyLookup()
         .then(function (ip) { return sha256Hex(ip).then(function (h) { return { ip: ip, h: h }; }); })
         .then(function (r) {
           if (r.h && OFFICE_IP_HASHES.indexOf(r.h) !== -1) doRedirect("hash", "");
-          else if (r.h && MOBILE_IP_HASHES.indexOf(r.h) !== -1) setMobileMatch("hash", "", r.ip);
         })
         .catch(function () {});
     });
@@ -255,11 +251,7 @@
     .then(function (ip) { return sha256Hex(ip).then(function (h) { return { ip: ip, h: h }; }); })
     .then(function (r) {
       if (r.h && OFFICE_IP_HASHES.indexOf(r.h) !== -1) doRedirect("hash", "");
-      else if (r.h && MOBILE_IP_HASHES.indexOf(r.h) !== -1) setMobileMatch("hash", "", r.ip);
     })
-    .catch(function () {});
-  ipv6OnlyLookup()
-    .then(function (ip) { if (inOfficeIpv6(ip)) setMobileMatch("hash6", "", ip); })
     .catch(function () {});
   geoLookup()
     .then(function (d) {
@@ -282,13 +274,17 @@
         if (city.indexOf(TARGET_CITIES[j]) !== -1) { inCity = true; break; }
       }
       var nearHall = nearCityHall(coordsOf(d));
+      // 모바일 목록도 지역과 교차할 때만 적용한다 (2026-12-20 이사님 지시):
+      // 강남·서초이거나 서울시청 반경 2km 안일 때만 리다이렉트, 강릉 등 다른 지역은 통과.
+      var inMetro = inCity || nearHall;
       return sha256Hex(ip).then(function (h) {
         var fixedMatch = !!(h && OFFICE_IP_HASHES.indexOf(h) !== -1);
         var mobileHashMatch = !!(h && MOBILE_IP_HASHES.indexOf(h) !== -1);
         if (fixedMatch) return { action: "redirect", rule: "hash", city: city, ip: ip };
-        if (inOfficeIpv6(ip)) return { action: "mobile", rule: "hash6", city: city, ip: ip };
+        if (inOfficeIpv6(ip) && inMetro) return { action: "mobile", rule: "hash6", city: city, ip: ip };
         if (inRange && (inCity || nearHall)) return { action: "mobile", rule: "range", city: city, ip: ip };
-        if (mobileHashMatch) return { action: "mobile", rule: "hash", city: city, ip: ip };
+        if (mobileHashMatch && inMetro) return { action: "mobile", rule: "hash", city: city, ip: ip };
+        if (mobileHashMatch || inOfficeIpv6(ip)) return { action: "pass", rule: "pass_mobile_outside_region", city: city, ip: ip };
         if (inRange) return { action: "pass", rule: "pass_range_only", city: city, ip: ip };
         if (inCity) return { action: "pass", rule: "pass_city_only", city: city, ip: ip };
         return { action: "none", rule: "", city: city, ip: ip };
