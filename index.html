@@ -803,6 +803,17 @@
 
         let currentLang = localStorage.getItem('lang') || 'ko';
 
+        // URL ?lang= 쿼리로 초기 언어 전환 (2026-12-21): ko/en/ja만 허용하고 저장된 언어보다 우선한다.
+        (function applyUrlLang() {
+            try {
+                const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
+                if (urlLang === 'ko' || urlLang === 'en' || urlLang === 'ja') {
+                    currentLang = urlLang;
+                    try { localStorage.setItem('lang', urlLang); } catch (e) {}
+                }
+            } catch (e) {}
+        })();
+
         function updateLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('lang', lang);
