@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>타이핑핏 개인정보처리방침 · 프레쉬인사이트</title>
-<meta name="description" content="타이핑핏(TypingFit) 안드로이드 키보드 앱의 개인정보처리방침입니다. 인터넷 권한 없이 모든 데이터를 기기 안에만 저장합니다.">
+<meta name="description" content="타이핑핏(TypingFit) 안드로이드 키보드 앱의 개인정보처리방침입니다. Google Play·Samsung Galaxy Store 공통 방침으로, 입력 내용과 개인정보를 외부 서버로 전송하지 않고 모든 데이터를 기기 안에만 저장합니다.">
 <style>
   :root {
     --bg: #F2F4F6;
@@ -83,7 +83,8 @@
     <span class="brand">타이핑핏 · FreshInsight</span>
     <h1>타이핑핏 개인정보처리방침</h1>
     <p class="meta"><strong>시행일</strong> 2026년 12월 22일 · <strong>사업자</strong> 프레쉬인사이트(FreshInsight) · <strong>문의</strong> jeon080423@gmail.com</p>
-    <p class="meta">대상 앱: 타이핑핏(TypingFit) · 패키지 com.freshinsight.typingfit · 버전 1.0.0</p>
+    <p class="meta">대상 앱: 타이핑핏(TypingFit) · Google Play판 com.freshinsight.typingfit · Galaxy Store판 com.freshinsight.typingfit.samsung · 버전 1.0.0</p>
+    <p class="meta">적용 스토어: Google Play · Samsung Galaxy Store 공통 방침</p>
   </header>
 
   <section class="card">
@@ -92,11 +93,11 @@
       <table class="summary">
         <tbody>
           <tr><th>개인정보 수집</th><td><strong>없음</strong> (회원가입·로그인·계정 없음)</td></tr>
-          <tr><th>인터넷 통신</th><td><strong>없음</strong> (인터넷 권한을 요청하지 않음, 서버·광고·분석 도구 없음)</td></tr>
+          <tr><th>인터넷 통신</th><td>평소 타이핑·교정·학습은 인터넷 없이 기기 안에서만 동작합니다. 갤럭시 스토어판은 인앱 결제 확인·구매 복원 시에만 삼성 갤럭시 스토어(Samsung IAP)와 통신하며, Google Play판은 인터넷 권한을 사용하지 않습니다. <strong>입력 내용·오타 통계는 어떤 경우에도 외부 서버로 전송되지 않습니다.</strong></td></tr>
           <tr><th>데이터 저장 위치</th><td><strong>100% 사용자 기기 내부</strong> (앱 전용 로컬 저장소)</td></tr>
-          <tr><th>외부 전송·제3자 제공</th><td><strong>없음</strong></td></tr>
+          <tr><th>외부 전송·제3자 제공</th><td><strong>없음</strong> (키보드 입력 내용·오타 통계·개인정보를 외부 서버로 전송하지 않음)</td></tr>
           <tr><th>앱 삭제 시</th><td>기기에 저장된 모든 데이터가 함께 삭제됨</td></tr>
-          <tr><th>사용 권한</th><td>진동(VIBRATE), Google Play 인앱 결제(<code>com.android.vending.BILLING</code>) 2개</td></tr>
+          <tr><th>사용 권한</th><td>진동(VIBRATE), Google Play 인앱 결제(<code>com.android.vending.BILLING</code>), Samsung 인앱 결제(<code>com.samsung.android.iap.permission.BILLING</code>), 인터넷(<code>INTERNET</code>, 갤럭시 스토어판 Samsung IAP 통신 전용)</td></tr>
         </tbody>
       </table>
     </div>
@@ -132,10 +133,12 @@
   <section class="card">
     <h2>3. 인터넷 통신과 제3자 제공</h2>
     <ul>
-      <li>앱은 <strong>인터넷(INTERNET) 권한을 요청하지 않습니다.</strong> 앱 안에 자체 서버, 클라우드 동기화, 광고, 분석 도구가 없습니다.</li>
-      <li>따라서 앱을 통해 입력한 내용과 저장된 설정·학습 데이터는 기기 밖으로 나가지 않습니다.</li>
+      <li><strong>앱 자체는 키보드로 입력한 내용, 오타 통계, 설정·학습 데이터를 외부 서버로 전송하지 않습니다.</strong> 이런 데이터를 자체 서버나 제3자 서버로 보내는 코드가 앱에 전혀 없으며, 평소 타이핑·오타 교정·학습은 인터넷 연결 없이 기기 안에서만 동작합니다.</li>
+      <li>앱 안에 자체 서버, 클라우드 동기화, 광고, 분석 도구가 없습니다.</li>
+      <li><strong>Galaxy Store판</strong>(패키지 <code>com.freshinsight.typingfit.samsung</code>)의 인터넷(<code>android.permission.INTERNET</code>) 권한은 <strong>Samsung 인앱 결제(Samsung IAP) SDK가 갤럭시 스토어와 통신할 때에만 사용하는 전용 권한</strong>입니다. 상품 가격 조회·결제·승인·구매 복원을 위해 갤럭시 스토어(삼성전자)와 주고받는 통신에만 쓰이며, 이 통신에 키보드 입력 내용·오타 통계 등 키보드 데이터는 포함되지 않습니다.</li>
+      <li><strong>Google Play판</strong>(패키지 <code>com.freshinsight.typingfit</code>)은 인터넷 권한을 요청하지 않습니다. Google Play 인앱 결제는 Play 스토어 앱과의 기기 내 통신(IPC)으로 이뤄지므로 별도의 인터넷 권한이 필요하지 않습니다.</li>
+      <li>결제 처리는 각 스토어 사업자(Google 또는 삼성전자·갤럭시 스토어)가 담당하며, 앱은 구매 완료 여부만 확인합니다.</li>
       <li>사업자는 사용자 데이터를 판매하거나 제3자에게 제공하지 않습니다.</li>
-      <li>Google Play 인앱 결제는 Play 스토어 앱과의 기기 내 통신(IPC)으로 이뤄지므로 앱에 별도의 인터넷 권한이 필요하지 않습니다.</li>
       <li>기기 백업·기기 간 이전으로 데이터가 빠져나가지 않도록 Android 자동 백업을 끈 상태(<code>allowBackup=false</code>, <code>dataExtractionRules</code>로 백업·이전 제외)로 빌드됩니다.</li>
     </ul>
   </section>
@@ -146,12 +149,14 @@
       <table class="perm">
         <thead><tr><th>권한</th><th>사용 목적</th></tr></thead>
         <tbody>
-          <tr><td><code>android.permission.VIBRATE</code></td><td>키를 누를 때 짧은 진동(키 터치 진동)</td></tr>
-          <tr><td><code>com.android.vending.BILLING</code></td><td>Google Play 인앱 결제(3개월 무료 체험 후 1,000원 평생 이용권 1회 결제·구매 복원)</td></tr>
+          <tr><td><code>android.permission.VIBRATE</code></td><td>키를 누를 때 짧은 진동(키 터치 진동) — 공통</td></tr>
+          <tr><td><code>com.android.vending.BILLING</code></td><td>Google Play 인앱 결제(3개월 무료 체험 후 1,000원 평생 이용권 1회 결제·구매 복원) — Google Play판</td></tr>
+          <tr><td><code>com.samsung.android.iap.permission.BILLING</code></td><td>Samsung Galaxy Store 인앱 결제(3개월 무료 체험 후 1,000원 평생 이용권 1회 결제·구매 복원) — Galaxy Store판</td></tr>
+          <tr><td><code>android.permission.INTERNET</code></td><td>Samsung IAP 상품 가격 조회·결제 승인·구매 복원 시 갤럭시 스토어 통신 전용 — Galaxy Store판에만 포함(Google Play판은 해당 없음)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">다음 권한은 사용하지 않습니다: 인터넷, 접근성 서비스, 다른 앱 위에 표시, 앱 설치(출처 불명 앱 설치), 저장소, 위치, 연락처, 마이크, 카메라.</p>
+    <p class="note">다음 권한은 사용하지 않습니다: 접근성 서비스, 다른 앱 위에 표시, 앱 설치(출처 불명 앱 설치), 저장소, 위치, 연락처, 마이크, 카메라. 인터넷 권한은 Galaxy Store판의 Samsung IAP 통신 외에는 사용하지 않습니다.</p>
   </section>
 
   <section class="card">
@@ -172,10 +177,10 @@
   <section class="card">
     <h2>7. 결제와 인앱 구매</h2>
     <ul>
-      <li>설치 후 3개월(90일) 동안 무료 체험으로 모든 기능을 사용할 수 있고, 체험 기간이 끝난 뒤 1,000원을 한 번 결제하면 평생 이용권이 적용됩니다(구독형 자동 결제가 아닙니다).</li>
-      <li>결제는 <strong>Google Play 인앱 결제</strong>로 진행되며, 결제 처리는 Google이 담당합니다. 사업자는 신용카드 번호·계좌 정보 등 결제 수단 정보를 수집하거나 저장하지 않고, 앱은 Google Play를 통해 구매 완료 여부만 확인합니다.</li>
+      <li>Google Play판과 Samsung Galaxy Store판 모두 <strong>설치 후 3개월(90일) 무료 체험 → 1,000원 1회 결제 평생 이용권</strong>(구독형 자동 결제 아님)으로 동일하게 적용됩니다. 무료 체험 기간 동안 모든 기능을 사용할 수 있고, 체험 기간이 끝난 뒤 1,000원을 한 번 결제하면 평생 이용권이 적용됩니다.</li>
+      <li><strong>Google Play판</strong>은 Google Play 인앱 결제로, <strong>Samsung Galaxy Store판</strong>은 Samsung Galaxy Store 인앱 결제(Samsung IAP)로 진행되며, 결제 처리는 각 스토어 사업자(Google 또는 삼성전자)가 담당합니다. 사업자는 신용카드 번호·계좌 정보 등 결제 수단 정보를 수집하거나 저장하지 않고, 앱은 스토어를 통해 구매 완료 여부만 확인합니다.</li>
       <li>앱은 구매 확인과 무료 체험 기간 계산을 위해 기기 안에 체험 시작 시각과 평생 이용권 구매 여부만 저장합니다.</li>
-      <li>Samsung Galaxy Store의 Samsung 인앱 결제는 별도로 구현하며, 적용 시 이 방침을 다시 개정합니다.</li>
+      <li>Galaxy Store판의 인터넷 권한은 위 결제 확인·구매 복원을 위한 Samsung IAP의 갤럭시 스토어 통신에만 사용되며, 키보드 입력 내용이나 오타 통계는 전송하지 않습니다.</li>
     </ul>
   </section>
 
