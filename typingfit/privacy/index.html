@@ -96,7 +96,7 @@
           <tr><th>데이터 저장 위치</th><td><strong>100% 사용자 기기 내부</strong> (앱 전용 로컬 저장소)</td></tr>
           <tr><th>외부 전송·제3자 제공</th><td><strong>없음</strong></td></tr>
           <tr><th>앱 삭제 시</th><td>기기에 저장된 모든 데이터가 함께 삭제됨</td></tr>
-          <tr><th>사용 권한</th><td>진동(VIBRATE) 1개 (키 터치 진동용)</td></tr>
+          <tr><th>사용 권한</th><td>진동(VIBRATE), Google Play 인앱 결제(<code>com.android.vending.BILLING</code>) 2개</td></tr>
         </tbody>
       </table>
     </div>
@@ -124,6 +124,7 @@
       <li><strong>자동 학습 기록:</strong> 백스페이스로 지우고 다시 입력한 낱말 쌍과 반복 횟수(같은 쌍이 반복되면 교정 규칙으로 등록)</li>
       <li><strong>터치 보정 통계:</strong> 키별 터치 위치 편차 평균, 인접 키 혼동 횟수와 보정값</li>
       <li><strong>사용 통계 카운터:</strong> 입력한 글자 수, 교정 횟수, 백스페이스 횟수 등 화면 표시용 숫자</li>
+      <li><strong>이용권 상태:</strong> 무료 체험 시작 시각(최초 실행 시), 평생 이용권 구매 여부, 체험 기간 기산에 쓰는 기기 최초 설치 시각</li>
     </ol>
     <p>저장 위치는 기기 내부의 <code>typingfit_prefs</code>, <code>typingfit_typos</code>, <code>typingfit_calib</code>, <code>typingfit_stats</code> 로컬 저장소뿐이며, 어떤 항목도 외부 서버로 전송·수집·제3자 제공되지 않습니다.</p>
   </section>
@@ -134,6 +135,7 @@
       <li>앱은 <strong>인터넷(INTERNET) 권한을 요청하지 않습니다.</strong> 앱 안에 자체 서버, 클라우드 동기화, 광고, 분석 도구가 없습니다.</li>
       <li>따라서 앱을 통해 입력한 내용과 저장된 설정·학습 데이터는 기기 밖으로 나가지 않습니다.</li>
       <li>사업자는 사용자 데이터를 판매하거나 제3자에게 제공하지 않습니다.</li>
+      <li>Google Play 인앱 결제는 Play 스토어 앱과의 기기 내 통신(IPC)으로 이뤄지므로 앱에 별도의 인터넷 권한이 필요하지 않습니다.</li>
       <li>기기 백업·기기 간 이전으로 데이터가 빠져나가지 않도록 Android 자동 백업을 끈 상태(<code>allowBackup=false</code>, <code>dataExtractionRules</code>로 백업·이전 제외)로 빌드됩니다.</li>
     </ul>
   </section>
@@ -145,6 +147,7 @@
         <thead><tr><th>권한</th><th>사용 목적</th></tr></thead>
         <tbody>
           <tr><td><code>android.permission.VIBRATE</code></td><td>키를 누를 때 짧은 진동(키 터치 진동)</td></tr>
+          <tr><td><code>com.android.vending.BILLING</code></td><td>Google Play 인앱 결제(3개월 무료 체험 후 1,000원 평생 이용권 1회 결제·구매 복원)</td></tr>
         </tbody>
       </table>
     </div>
@@ -167,11 +170,12 @@
   </section>
 
   <section class="card">
-    <h2>7. 결제와 인앱 구매 (v1.0.0 기준)</h2>
+    <h2>7. 결제와 인앱 구매</h2>
     <ul>
-      <li>현재 배포되는 <strong>v1.0.0에는 인앱 결제 기능이 구현되어 있지 않습니다.</strong></li>
-      <li>향후 유료 이용(설치 후 3개월 무료 체험, 이후 1,000원 1회 결제로 평생 이용)을 위해 스토어 인앱 결제가 추가되는 경우, 결제 처리는 <strong>Google Play 또는 Samsung Galaxy Store</strong>가 담당하며, 사업자는 신용카드 번호·계좌 정보 등 결제 수단 정보를 수집하거나 저장하지 않습니다. 앱은 스토어를 통해 구매 완료 여부만 확인합니다.</li>
-      <li>결제 기능이 추가될 때 이 방침을 개정하여 알립니다.</li>
+      <li>설치 후 3개월(90일) 동안 무료 체험으로 모든 기능을 사용할 수 있고, 체험 기간이 끝난 뒤 1,000원을 한 번 결제하면 평생 이용권이 적용됩니다(구독형 자동 결제가 아닙니다).</li>
+      <li>결제는 <strong>Google Play 인앱 결제</strong>로 진행되며, 결제 처리는 Google이 담당합니다. 사업자는 신용카드 번호·계좌 정보 등 결제 수단 정보를 수집하거나 저장하지 않고, 앱은 Google Play를 통해 구매 완료 여부만 확인합니다.</li>
+      <li>앱은 구매 확인과 무료 체험 기간 계산을 위해 기기 안에 체험 시작 시각과 평생 이용권 구매 여부만 저장합니다.</li>
+      <li>Samsung Galaxy Store의 Samsung 인앱 결제는 별도로 구현하며, 적용 시 이 방침을 다시 개정합니다.</li>
     </ul>
   </section>
 
