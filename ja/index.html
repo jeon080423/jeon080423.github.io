@@ -331,5 +331,6 @@
 <script>location.replace('/?lang=ja');</script>
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
-<body><p><a href="/?lang=ja">AHP Master（日本語）へ移動します</a></p></body>
+<body><p><a href="/?lang=ja">AHP Master（日本語）へ移動します</a></p><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
+</body>
 </html>

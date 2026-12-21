@@ -8,7 +8,18 @@
   "background_color": "#ffffff",
   "theme_color": "#0E7C6B",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
-  ]
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "AHP 분석과 설문을 한곳에서. 쌍대비교 설문 작성·배포부터 가중치·일관성 분석까지."
 }
