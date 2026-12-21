@@ -333,8 +333,8 @@
 
     <!-- 🌐 다국어 대체 문서 (hreflang) -->
     <link rel="alternate" hreflang="ko" href="https://www.ahpmaster.com/" />
-    <link rel="alternate" hreflang="en" href="https://www.ahpmaster.com/en/" />
-    <link rel="alternate" hreflang="ja" href="https://www.ahpmaster.com/ja/" />
+    <link rel="alternate" hreflang="en" href="https://www.ahpmaster.com/?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://www.ahpmaster.com/?lang=ja" />
     <link rel="alternate" hreflang="x-default" href="https://www.ahpmaster.com/" />
 
     <!-- 📰 RSS 피드 -->
@@ -802,6 +802,17 @@
         };
 
         let currentLang = localStorage.getItem('lang') || 'ko';
+
+        // URL ?lang= 쿼리로 초기 언어 전환 (2026-12-21): ko/en/ja만 허용하고 저장된 언어보다 우선한다.
+        (function applyUrlLang() {
+            try {
+                const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
+                if (urlLang === 'ko' || urlLang === 'en' || urlLang === 'ja') {
+                    currentLang = urlLang;
+                    try { localStorage.setItem('lang', urlLang); } catch (e) {}
+                }
+            } catch (e) {}
+        })();
 
         function updateLanguage(lang) {
             currentLang = lang;
